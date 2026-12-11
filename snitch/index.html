@@ -1,0 +1,142 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snitch teardown · Diya Mittal</title><meta name="description" content="Snitch: how it makes money, what users, the company and partners each want, peers, and what 2,000 Play Store reviews say.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#fbfaf7;--fg:#1f1d1a;--mut:#6b665e;--line:#e4e0d8;--card:#f3f0ea;--ac:#111827;
+--s1:#c8553d;--s2:#e08e5c;--s3:#d9c27a;--s4:#8fb98b;--s5:#4f8f5f;--hi:#b3402a;--md:#a06d12;--lo:#7a756c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161513;--fg:#ebe7df;--mut:#a39d92;--line:#33302b;--card:#201e1b;--ac:#e5e7eb;
+--s1:#d9684f;--s2:#e39a6c;--s3:#d6c27e;--s4:#93c08f;--s5:#5fa570;--hi:#ec7a62;--md:#d9a441;--lo:#9a958b}}
+:root[data-theme="dark"]{--bg:#161513;--fg:#ebe7df;--mut:#a39d92;--line:#33302b;--card:#201e1b;--ac:#e5e7eb;
+--s1:#d9684f;--s2:#e39a6c;--s3:#d6c27e;--s4:#93c08f;--s5:#5fa570;--hi:#ec7a62;--md:#d9a441;--lo:#9a958b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+header{max-width:760px;margin:0 auto;padding:18px 16px 0;display:flex;justify-content:space-between;align-items:center}
+.back{color:var(--mut);text-decoration:none;font-size:14px}
+#tg{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:2px 9px;cursor:pointer;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.kick{color:var(--mut);font-size:14px;margin:28px 0 0}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;margin:4px 0 18px;color:var(--ac)}
+h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:26px;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--ac)}
+.note{color:var(--mut);font-size:14px}
+dl.how dt{font-weight:600;margin-top:12px}dl.how dd{margin:2px 0 0}
+.tw{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--mut);font-weight:500;font-size:13px}
+.val{font-weight:600}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.sides{min-width:620px}table.sides tbody th{font-weight:600;width:20%}
+table.themes{min-width:600px}
+tr.me td{font-weight:600}
+.ref{font-size:12px;text-decoration:none}
+.f{font-size:12px;font-weight:600;white-space:nowrap}.f.hi{color:var(--hi)}.f.md{color:var(--md)}.f.lo{color:var(--lo)}
+.g{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-weight:400}
+figure{margin:16px 0 18px}figure svg{width:100%;height:auto;display:block}
+figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+svg .lab{fill:var(--fg);font:16px Inter,sans-serif}svg .lab.sm{font-size:14px;fill:var(--mut)}
+svg .in{fill:#fff;font:600 15px Inter,sans-serif}
+svg .grid{stroke:var(--line)}svg .bar{fill:var(--ac)}svg .bar.imp{fill:var(--ac);opacity:.45}
+.quotes{display:grid;gap:12px}
+blockquote{margin:0;padding:12px 14px;background:var(--card);border-radius:8px;font-size:15px}
+blockquote p{margin:0 0 6px}blockquote footer{font-size:12px;color:var(--mut)}blockquote .dim{opacity:.3}
+.rec{margin:18px 0 6px}.rec h3{margin-bottom:4px}
+.rec dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;font-size:15px;margin:6px 0}
+.rec dt{color:var(--mut)}.rec dd{margin:0}
+@media (max-width:560px){h1{font-size:36px}table.sides{min-width:0}table.sides thead{display:none}table.sides,table.sides tbody,table.sides tr,table.sides th,table.sides td{display:block;width:auto}table.sides tbody th{width:auto;border:0;padding:14px 0 2px;font-size:16px}table.sides td{border:0;padding:2px 0 6px}table.sides tr{border-bottom:1px solid var(--line);padding-bottom:8px}table.sides td::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px}.rec dl{grid-template-columns:1fr}.rec dd{margin-bottom:6px}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+ol.src{font-size:14px}
+.pdf{margin-top:30px}
+.ft{max-width:760px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+</style></head><body>
+<header><a class="back" href="../">← Diya Mittal</a><button id="tg" aria-label="Switch theme">◐</button></header>
+<main><p class="kick">Teardown · menswear brand</p><h1>Snitch</h1>
+<p>Snitch is a Bengaluru menswear brand that sells through its own app and website and 100+ stores. Revenue was ₹498 Cr in FY25 (filings) and about ₹900 Cr in FY26 (unaudited), close to break-even.</p>
+<p>The app is rated 4.50★ across 78,473 ratings, but its 2,000 newest written reviews average 2.85★, with 47% one-star. That&#x27;s the worst written sample of the eleven, and it was bad in every month from October 2025 to December 2026.</p>
+<h2>How the money works</h2><dl class="how">
+<dt>Brand, not marketplace</dt><dd>Snitch designs clothes, has them made and sells at its own margin, so the product, the delivery and the return are all on Snitch.</dd>
+<dt>Returns and couriers</dt><dd>Online fashion has high return rates. Pickups and deliveries are done by courier partners, so Snitch&#x27;s experience depends on them.</dd>
+<dt>Stores</dt><dd>Stores were 40–45% of revenue in FY25, up from 30%. People who buy in-store don&#x27;t need delivery or returns.</dd>
+</dl>
+<h2>Who wants what</h2><p class="note">Three sides have to work for this business: the people using it, the company, and the partners it depends on.</p>
+<div class="tw"><table class="sides"><thead><tr><th></th><th>Wants</th><th>Controls</th><th>Where it gets tense</th></tr></thead><tbody>
+<tr><th>Users</th><td data-l="Wants">Good clothes that fit, delivered on time, and quick refunds when they don&#x27;t.</td><td data-l="Controls">Whether to order online again or go to a store.</td><td data-l="Where it gets tense">A refund that takes weeks undoes a good product.</td></tr>
+<tr><th>Snitch</th><td data-l="Wants">Full-price sales and few returns.</td><td data-l="Controls">Product, sizes, return rules, support.</td><td data-l="Where it gets tense">Strict return rules protect margin but drive the one-star reviews.</td></tr>
+<tr><th>Partners: couriers, manufacturers</th><td data-l="Wants">Volume and predictable pickups.</td><td data-l="Controls">Delivery and pickup times; product quality.</td><td data-l="Where it gets tense">Snitch takes the blame for a courier&#x27;s missed pickup.</td></tr>
+</tbody></table></div>
+<h2>Numbers I could find</h2><div class="tw"><table><thead><tr><th>What</th><th class="val">Figure</th><th>Note</th></tr></thead><tbody>
+<tr><td>FY25 revenue (filings)</td><td class="val">₹498 Cr</td><td>net loss ₹1.7 Cr <a href="#src1" class="ref">[1]</a></td></tr>
+<tr><td>FY26 revenue (unaudited)</td><td class="val">~₹900 Cr</td><td>+80% <a href="#src2" class="ref">[2]</a></td></tr>
+<tr><td>Series B</td><td class="val">~$40M</td><td>led by 360 One <a href="#src3" class="ref">[3]</a></td></tr>
+<tr><td>Stores&#x27; share of revenue, FY25</td><td class="val">40–45%</td><td>up from 30% <a href="#src1" class="ref">[1]</a></td></tr>
+</tbody></table></div>
+<h2>Compared with similar apps</h2><p class="note">Google Play, December 2026. "1★ share" is out of all star ratings, not just written reviews.</p>
+<div class="tw"><table><thead><tr><th>App</th><th class="num">Rating</th><th class="num">Ratings</th><th class="num">1★ share</th><th>Installs</th></tr></thead><tbody>
+<tr class=me><td>Snitch (this one)</td><td class="num">4.50</td><td class="num">78.5k</td><td class="num">7.0%</td><td>5,000,000+</td></tr>
+<tr><td>POWERLOOK Men&#x27;s Fashion</td><td class="num">4.36</td><td class="num">8.1k</td><td class="num">8.9%</td><td>500,000+</td></tr>
+<tr><td>The Souled Store</td><td class="num">4.73</td><td class="num">221.0k</td><td class="num">1.8%</td><td>10,000,000+</td></tr>
+<tr><td>Bewakoof</td><td class="num">4.36</td><td class="num">572.1k</td><td class="num">9.2%</td><td>10,000,000+</td></tr>
+</tbody></table></div>
+<h2>What the reviews say</h2>
+<p class="note">2,000 written reviews from Google Play, 13 Oct 2025 to 9 Dec 2026, newest first, all star ratings included. Every share below is out of all 2,000 reviews, not just the bad ones.</p>
+<figure><svg viewBox="0 0 640 130" role="img" aria-label="Star mix"><text x="0" y="22.0" class="lab">All 78.5k ratings</text><rect x="190.0" y="0" width="31.7" height="34" fill="var(--s1)"><title>1★ 7.0%</title></rect><rect x="221.7" y="0" width="3.3" height="34" fill="var(--s2)"><title>2★ 0.7%</title></rect><rect x="225.0" y="0" width="8.6" height="34" fill="var(--s3)"><title>3★ 1.9%</title></rect><rect x="233.6" y="0" width="70.6" height="34" fill="var(--s4)"><title>4★ 15.7%</title></rect><text x="268.9" y="22.0" class="in" text-anchor="middle">16%</text><rect x="304.2" y="0" width="335.8" height="34" fill="var(--s5)"><title>5★ 74.6%</title></rect><text x="472.1" y="22.0" class="in" text-anchor="middle">75%</text><text x="0" y="70.0" class="lab">2,000 written reviews</text><rect x="190.0" y="48" width="213.5" height="34" fill="var(--s1)"><title>1★ 47.5%</title></rect><text x="296.8" y="70.0" class="in" text-anchor="middle">47%</text><rect x="403.5" y="48" width="16.2" height="34" fill="var(--s2)"><title>2★ 3.6%</title></rect><rect x="419.7" y="48" width="13.3" height="34" fill="var(--s3)"><title>3★ 3.0%</title></rect><rect x="433.0" y="48" width="36.5" height="34" fill="var(--s4)"><title>4★ 8.1%</title></rect><text x="451.2" y="70.0" class="in" text-anchor="middle">8%</text><rect x="469.4" y="48" width="170.6" height="34" fill="var(--s5)"><title>5★ 37.9%</title></rect><text x="554.7" y="70.0" class="in" text-anchor="middle">38%</text><rect x="190" y="106" width="14" height="14" fill="var(--s1)"/><text x="205" y="118" class="lab sm">1★</text><rect x="270" y="106" width="14" height="14" fill="var(--s2)"/><text x="285" y="118" class="lab sm">2★</text><rect x="350" y="106" width="14" height="14" fill="var(--s3)"/><text x="365" y="118" class="lab sm">3★</text><rect x="430" y="106" width="14" height="14" fill="var(--s4)"/><text x="445" y="118" class="lab sm">4★</text><rect x="510" y="106" width="14" height="14" fill="var(--s5)"/><text x="525" y="118" class="lab sm">5★</text></svg><figcaption>People who write a review are angrier than people who only tap a star, so the written sample always looks worse. I read it for what people complain about, not for how many are unhappy.</figcaption></figure>
+<p>Returns, exchanges and refunds dominate: 21.2% of all reviews complain about them. Delivery complaints are 15.9% and support 17.4%. These overlap because one bad return touches all three.</p>
+<p>Snitch replies to 99% of reviews, so it isn&#x27;t ignoring them; the replies aren&#x27;t resolving the problems. Quality is split (5.7% complaints vs 6.7% praise), and style is praised more than criticised (5.4% vs 2.4%).</p>
+<div class="tw"><table class="themes"><thead><tr><th>Topic</th><th class="num">Mentioned</th><th class="num">Complaints</th><th class="num">Praise</th><th class="num">Avg ★</th><th>My read</th></tr></thead><tbody>
+<tr><td>Any return, exchange or refund <span class="g">group</span></td><td class="num">22.8%</td><td class="num">21.2%</td><td class="num">1.1%</td><td class="num">1.24</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Returns &amp; exchange</td><td class="num">18.8%</td><td class="num">17.5%</td><td class="num">0.8%</td><td class="num">1.24</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Customer support</td><td class="num">18.1%</td><td class="num">17.4%</td><td class="num">0.4%</td><td class="num">1.14</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Delivery</td><td class="num">17.4%</td><td class="num">15.9%</td><td class="num">1.0%</td><td class="num">1.30</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Refunds</td><td class="num">8.4%</td><td class="num">8.0%</td><td class="num">0.5%</td><td class="num">1.22</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Size &amp; fit</td><td class="num">8.3%</td><td class="num">6.0%</td><td class="num">1.8%</td><td class="num">2.01</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Product quality</td><td class="num">12.8%</td><td class="num">5.7%</td><td class="num">6.7%</td><td class="num">3.13</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Price &amp; discounts</td><td class="num">7.0%</td><td class="num">4.8%</td><td class="num">1.9%</td><td class="num">2.21</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>App bugs / crashes / login</td><td class="num">3.5%</td><td class="num">3.1%</td><td class="num">0.0%</td><td class="num">1.34</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Style &amp; designs</td><td class="num">8.1%</td><td class="num">2.4%</td><td class="num">5.4%</td><td class="num">3.70</td><td><span class="f md">Watch</span></td></tr>
+</tbody></table></div>
+<p class="note">Complaints = 1–2★ reviews that mention the topic; praise = 4–5★. My cut-offs: complaints in 3% or more of all reviews is a real issue, 1–3% is worth watching, under 1% is too small to call. "Group" rows combine topics and overlap with others. Reviews can mention more than one topic.</p>
+<p class="note">Snitch replied to 99% of these reviews (98% of the 1–2★ ones). 32% of the reviews are three words or fewer.</p>
+<h3>In their words</h3><div class="quotes">
+<blockquote><p>very poor and pathetic service. I placed an order from a website and money got deducted but the order was not confirmed. I tried multiple times and connected with the customer agent my money was not refunded. additionally the behaviour of agents was unprofessional. And registering a complaint in the national consumer forum.</p><footer>★<span class="dim">★★★★</span> · Nov 2026 · Returns</footer></blockquote>
+<blockquote><p>Very poor service! My item was picked up on 29 August, but I still haven’t received my refund. I’ve contacted customer care 30–40 times, and every time they just ask me to wait another 24–48 hours. Still no proper resolution. Extremely disappointing service.</p><footer>★<span class="dim">★★★★</span> · Nov 2026 · Returns</footer></blockquote>
+<blockquote><p>One order, 15 days to deliver. Worst app, UI and customer service. they keep saying 24 to 48 hours. They refused to cancel the order. They refused to provide any solution. Order stays in transit forever even when delivering within the same city. Big mistake ordering something from Snitch. will never repeat this ever again.</p><footer>★<span class="dim">★★★★</span> · Oct 2025 · Delivery</footer></blockquote>
+<blockquote><p>Their customer support is horrible. I have been trying to follow up for an order which has not been delivered but it shows delivered. Contacting the customer care from the app is such a pain, it&#x27;s very very frustration.</p><footer>★<span class="dim">★★★★</span> · Nov 2026 · Delivery</footer></blockquote>
+<blockquote><p>Best ever brand that provides good quality of fits that too in pocket friendly budget and moreover being 6ft it&#x27;s having good length for tall guys 🔥🤙🏻</p><footer>★★★★★<span class="dim"></span> · Nov 2025 · Praise</footer></blockquote>
+<blockquote><p>decent collection, and new styles, but their refund and return policies are 2/5 star</p><footer>★★★★★<span class="dim"></span> · Nov 2025 · Praise</footer></blockquote>
+</div>
+<h2>What I'd do</h2>
+<section class="rec"><h3>1. A refund promise with a tracker</h3><p>Commit to a refund date from pickup, show each step in the app, and hold courier partners to the pickup time.</p><dl>
+<dt>Why</dt><dd>Return, exchange and refund complaints are 21.2% of all reviews, averaging about 1.2★.</dd>
+<dt>Who controls it</dt><dd>Snitch, with its courier partners.</dd>
+<dt>Trade-off</dt><dd>Faster refunds before inspection mean more risk of abuse.</dd>
+<dt>How I'd measure it</dt><dd>Days from return request to refund; return complaints.</dd>
+</dl></section>
+<section class="rec"><h3>2. Give support the power to close a case</h3><p>Let agents issue refunds or exchanges within limits instead of sending templated replies.</p><dl>
+<dt>Why</dt><dd>Support complaints are 17.4% of reviews even with a 99% reply rate.</dd>
+<dt>Who controls it</dt><dd>Snitch.</dd>
+<dt>Trade-off</dt><dd>More refunds granted early.</dd>
+<dt>How I'd measure it</dt><dd>Cases closed in the first contact.</dd>
+</dl></section>
+<section class="rec"><h3>3. Use stores for exchanges</h3><p>Let online buyers exchange in any store.</p><dl>
+<dt>Why</dt><dd>Stores are already 40–45% of revenue; size complaints are 6.0% of reviews.</dd>
+<dt>Who controls it</dt><dd>Snitch.</dd>
+<dt>Trade-off</dt><dd>Store staff time and stock.</dd>
+<dt>How I'd measure it</dt><dd>Share of exchanges done in-store; online repeat purchases.</dd>
+</dl></section>
+<h2>What I wouldn't do</h2><dl class="how">
+<dt>Cut prices</dt><dd>Price complaints (4.8%) are far smaller than return and support complaints.</dd>
+</dl><h2>What I don't know</h2><ul>
+<li>I don&#x27;t know Snitch&#x27;s return rate or courier performance.</li>
+<li>In-store buyers rarely write app reviews, so this sample only shows online buyers.</li>
+</ul>
+<h2>Sources</h2><ol class="src">
+<li id="src1"><a href="https://entrackr.com/fintrackr/snitch-nears-rs-500-cr-revenue-in-fy25-stays-close-to-breakeven-11058503" rel="noopener" target="_blank">Entrackr — Snitch FY25</a></li>
+<li id="src2"><a href="https://inc42.com/buzz/d2c-brand-snitchs-fy26-revenue-surges-80-to-%e2%82%b9900-cr/" rel="noopener" target="_blank">Inc42 — Snitch FY26</a></li>
+<li id="src3"><a href="https://inc42.com/buzz/d2c-apparel-brand-snitch-to-raise-inr-280-cr-from-360-asset-management-fund-others/" rel="noopener" target="_blank">Inc42 — Snitch Series B</a></li>
+<li>Google Play reviews and ratings for Snitch and the apps compared above, pulled December 2026.</li></ol>
+<p class="pdf"><a href="case-study.pdf">Download as PDF</a></p></main>
+<footer class="ft">Diya Mittal · independent analysis, not affiliated with Snitch.</footer>
+<script>(function(){var k='td_snitch',r=document.documentElement;try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(x){}
+document.getElementById('tg').onclick=function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d=='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(x){}}})();</script></body></html>

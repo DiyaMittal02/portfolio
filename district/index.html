@@ -1,507 +1,155 @@
-<!doctype html><html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="claude:viewport-fit-sides" content="cover">
-<title>District Case Study</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=DM+Mono:wght@400;500&display=swap">
-<style>
-:root{
-  --bg:#0e0c14; --panel:#17141f; --panel-2:#1f1b2a; --border:#2d2840;
-  --ink:#f5f3fa; --second:#bdb6cf; --muted:#847c99;
-  --brand:#9b6bff; --brand-2:#e0457f; --brand-ink:#ffffff; --grid:#25213a;
-  --pos:#36c98d; --neg:#fb7185; --warn:#f5b84a;
-  --font-d:"Bricolage Grotesque",system-ui,sans-serif;
-  --font-b:"DM Sans",system-ui,sans-serif; --font-m:"DM Mono",ui-monospace,monospace;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
-  --bg:#f7f6fb; --panel:#ffffff; --panel-2:#f8f6fd; --border:#e6e2f0;
-  --ink:#16131f; --second:#4f4a60; --muted:#8a849b; --grid:#eeebf5;
-  --brand:#6d3fe0; --brand-2:#c22e67; --pos:#16855a; --neg:#d62b4b; --warn:#b97a0b;
-  color-scheme:light;
-}}
-:root[data-theme="light"]{
-  --bg:#f7f6fb; --panel:#ffffff; --panel-2:#f8f6fd; --border:#e6e2f0;
-  --ink:#16131f; --second:#4f4a60; --muted:#8a849b; --grid:#eeebf5;
-  --brand:#6d3fe0; --brand-2:#c22e67; --pos:#16855a; --neg:#d62b4b; --warn:#b97a0b;
-  color-scheme:light;
-}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>District teardown · Diya Mittal</title><meta name="description" content="District: how it makes money, what users, the company and partners each want, peers, and what 2,000 Play Store reviews say.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#fbfaf7;--fg:#1f1d1a;--mut:#6b665e;--line:#e4e0d8;--card:#f3f0ea;--ac:#5b2fd6;
+--s1:#c8553d;--s2:#e08e5c;--s3:#d9c27a;--s4:#8fb98b;--s5:#4f8f5f;--hi:#b3402a;--md:#a06d12;--lo:#7a756c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161513;--fg:#ebe7df;--mut:#a39d92;--line:#33302b;--card:#201e1b;--ac:#7c4dff;
+--s1:#d9684f;--s2:#e39a6c;--s3:#d6c27e;--s4:#93c08f;--s5:#5fa570;--hi:#ec7a62;--md:#d9a441;--lo:#9a958b}}
+:root[data-theme="dark"]{--bg:#161513;--fg:#ebe7df;--mut:#a39d92;--line:#33302b;--card:#201e1b;--ac:#7c4dff;
+--s1:#d9684f;--s2:#e39a6c;--s3:#d6c27e;--s4:#93c08f;--s5:#5fa570;--hi:#ec7a62;--md:#d9a441;--lo:#9a958b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
-.wrap{max-width:1060px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--font-d);text-wrap:balance;margin:0}
-.mono{font-family:var(--font-m);font-variant-numeric:tabular-nums}
-a{color:inherit}
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.topbar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:800;font-size:1rem;white-space:nowrap}
-.logo{width:30px;height:30px;border-radius:8px;overflow:hidden;flex:none}
-.logo img{width:100%;height:100%;display:block}
-.brand .r{color:var(--brand)}
-.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav a{font-size:.8rem;color:var(--second);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
-.nav a:hover{color:var(--ink);background:var(--panel)}
-.tgl{flex:none;background:var(--panel);border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.78rem;cursor:pointer;font-family:var(--font-b)}
-section{padding-block:34px;scroll-margin-top:70px;border-bottom:1px solid var(--border)}
-section:last-of-type{border-bottom:0}
-.eyebrow{font-family:var(--font-m);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
-.sec-h{font-size:clamp(1.35rem,3.4vw,1.95rem);font-weight:800;margin:.3rem 0 .3rem}
-.sec-sub{color:var(--second);max-width:70ch;margin:0 0 18px}
-.hero{padding-top:36px}
-.hero-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.hero-mark{width:76px;height:76px;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.28);flex:none}
-.hero-mark img{width:100%;height:100%;display:block}
-.hero h1{font-size:clamp(2rem,6vw,3.3rem);font-weight:800;letter-spacing:-.02em;line-height:1.02}
-.hero h1 .r{color:var(--brand)}
-.hero .tag{color:var(--second);font-size:1.02rem;margin:.5rem 0 0;max-width:64ch}
-.qbox{margin-top:22px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 16%,var(--panel)),var(--panel));border:1px solid var(--border);border-radius:16px;padding:18px 20px}
-.qbox .k{font-family:var(--font-m);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
-.qbox p{margin:.3rem 0 0;font-family:var(--font-d);font-size:clamp(1.1rem,2.6vw,1.35rem);font-weight:700;line-height:1.35}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
-.disc{font-size:.75rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:4px 11px}
-.dl{font-family:var(--font-m);font-size:.78rem;font-weight:600;color:var(--brand-ink);background:var(--brand);border-radius:999px;padding:6px 15px;text-decoration:none}
-.dl.alt{background:transparent;color:var(--ink);border:1px solid var(--border)}
-.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:20px}
-@media(max-width:860px){.chips{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:520px){.chips{grid-template-columns:repeat(2,1fr)}}
-.chip{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:13px 14px;position:relative;overflow:hidden}
-.chip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand)}
-.chip b{display:block;font-family:var(--font-m);font-size:1.2rem;font-weight:500;letter-spacing:-.01em}
-.chip span{font-size:.72rem;color:var(--muted);display:block;margin-top:2px;line-height:1.3}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:860px){.grid4{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
-@media(max-width:460px){.grid4{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;min-width:0}
-.card h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
-.card p{color:var(--second);margin:.2rem 0 0;font-size:.92rem}
-.num{font-family:var(--font-m);font-size:.7rem;color:var(--brand);letter-spacing:.08em}
-.insight{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:16px 0 0}
-.insight .k{font-family:var(--font-m);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
-.insight p{margin:.25rem 0 0;color:var(--ink);font-size:.97rem}
-.illus{display:inline-flex;align-items:center;font-size:.68rem;color:var(--muted);border:1px dashed var(--border);border-radius:6px;padding:1px 7px;margin-left:8px;font-family:var(--font-m);vertical-align:middle;font-weight:400}
-.real{display:inline-flex;align-items:center;font-size:.68rem;color:var(--pos);border:1px solid color-mix(in srgb,var(--pos) 50%,transparent);border-radius:6px;padding:1px 7px;margin-left:8px;font-family:var(--font-m);vertical-align:middle;font-weight:400}
-.chart{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px 16px 10px;min-width:0}
-.chart .ct{font-weight:700;font-size:1rem;font-family:var(--font-d)}
-.chart .cs{color:var(--muted);font-size:.8rem;margin:1px 0 10px}
-svg{display:block;width:100%;height:auto;overflow:visible}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.76rem;color:var(--second);margin-top:6px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.tt{position:fixed;z-index:80;pointer-events:none;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:.78rem;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transition:opacity .12s}
-.tt .v{font-family:var(--font-m)}
-.tldr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:820px){.tldr{grid-template-columns:1fr}}
-.tldr .card{border-top:3px solid var(--brand)}
-.tldr .card.b{border-top-color:var(--brand-2)}
-.tldr .card.c{border-top-color:var(--pos)}
-.tldr ol{margin:.4rem 0 0;padding-left:18px;color:var(--second);font-size:.9rem}
-.tldr ol li{margin-bottom:6px}
-.tldr ol li b{color:var(--ink)}
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-@media(max-width:720px){.shots{grid-template-columns:repeat(2,1fr)}}
-.shots figure{margin:0;background:var(--panel);border:1px solid var(--border);border-radius:14px;overflow:hidden}
-.shots img{width:100%;display:block;aspect-ratio:470/836;object-fit:cover}
-.shots figcaption{font-size:.76rem;color:var(--second);padding:8px 10px}
-.tbl{width:100%;border-collapse:collapse;font-size:.86rem}
-.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
-.tbl th{font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
-.tbl td b{color:var(--ink)}
-.tbl td{color:var(--second)}
-.tbl .r{text-align:right;font-family:var(--font-m);white-space:nowrap}
-.scroll{overflow-x:auto}
-.theme{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:.9rem}
-.theme .bar{grid-column:1/-1;height:6px;border-radius:4px;background:var(--grid);overflow:hidden}
-.theme .bar i{display:block;height:100%;border-radius:4px}
-.src-note{color:var(--muted);font-size:.8rem}
-.quote{border-left:3px solid var(--neg);padding:3px 0 3px 12px;margin:0 0 12px;font-size:.88rem}
-.quote.p{border-left-color:var(--pos)}
-.quote .src-note{margin-top:3px}
-.tree{display:flex;flex-direction:column;gap:10px}
-.tree .lvl{display:flex;gap:10px;flex-wrap:wrap}
-.tree .node{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:9px 12px;font-size:.85rem;flex:1 1 180px}
-.tree .node b{display:block;font-family:var(--font-d);font-size:.92rem}
-.tree .node.root{border-top:3px solid var(--brand);flex-basis:100%}
-.tree .node.hot{border-color:color-mix(in srgb,var(--neg) 60%,var(--border));background:color-mix(in srgb,var(--neg) 8%,var(--panel-2))}
-.rec{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;display:grid;grid-template-columns:44px 1fr;gap:6px 14px}
-.rec>*:not(.n){grid-column:2}
-.rec .n{grid-row:1/span 4;width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--brand);font-family:var(--font-d);font-weight:800;font-size:1.3rem;display:flex;align-items:center;justify-content:center}
-.rec h3{font-size:1.08rem}
-.rec p{margin:0;color:var(--second);font-size:.9rem}
-.rec .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.pill{display:inline-block;font-size:.68rem;font-family:var(--font-m);padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--brand) 18%,transparent);color:var(--ink)}
-.pill.g{background:color-mix(in srgb,var(--pos) 18%,transparent)}
-.pill.w{background:color-mix(in srgb,var(--warn) 20%,transparent)}
-@media(max-width:520px){.rec{grid-template-columns:1fr}.rec .n{grid-row:auto}.rec>*:not(.n){grid-column:1}}
-pre{background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:14px;overflow-x:auto;font-family:var(--font-m);font-size:.78rem;line-height:1.55;color:var(--second);margin:8px 0 0}
-pre .c{color:var(--muted)} pre .k{color:var(--brand)}
-.spec{display:grid;grid-template-columns:160px 1fr;gap:0;font-size:.88rem}
-.spec div{padding:8px 10px;border-bottom:1px solid var(--border)}
-.spec div:nth-child(odd){color:var(--muted);font-family:var(--font-m);font-size:.74rem;text-transform:uppercase;letter-spacing:.04em}
-@media(max-width:560px){.spec{grid-template-columns:1fr}.spec div:nth-child(odd){border-bottom:0;padding-bottom:0}}
-details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-top:10px}
-summary{cursor:pointer;font-weight:600}
-ul.clean{margin:.3rem 0 0;padding-left:18px}
-ul.clean li{margin-bottom:6px;color:var(--second);font-size:.92rem}
-ul.clean li b{color:var(--ink)}
-footer{margin-top:10px;padding:20px 0 44px;color:var(--muted);font-size:.82rem}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+header{max-width:760px;margin:0 auto;padding:18px 16px 0;display:flex;justify-content:space-between;align-items:center}
+.back{color:var(--mut);text-decoration:none;font-size:14px}
+#tg{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:2px 9px;cursor:pointer;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.kick{color:var(--mut);font-size:14px;margin:28px 0 0}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;margin:4px 0 18px;color:var(--ac)}
+h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:26px;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--ac)}
+.note{color:var(--mut);font-size:14px}
+dl.how dt{font-weight:600;margin-top:12px}dl.how dd{margin:2px 0 0}
+.tw{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--mut);font-weight:500;font-size:13px}
+.val{font-weight:600}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.sides{min-width:620px}table.sides tbody th{font-weight:600;width:20%}
+table.themes{min-width:600px}
+tr.me td{font-weight:600}
+.ref{font-size:12px;text-decoration:none}
+.f{font-size:12px;font-weight:600;white-space:nowrap}.f.hi{color:var(--hi)}.f.md{color:var(--md)}.f.lo{color:var(--lo)}
+.g{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-weight:400}
+figure{margin:16px 0 18px}figure svg{width:100%;height:auto;display:block}
+figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+svg .lab{fill:var(--fg);font:16px Inter,sans-serif}svg .lab.sm{font-size:14px;fill:var(--mut)}
+svg .in{fill:#fff;font:600 15px Inter,sans-serif}
+svg .grid{stroke:var(--line)}svg .bar{fill:var(--ac)}svg .bar.imp{fill:var(--ac);opacity:.45}
+.quotes{display:grid;gap:12px}
+blockquote{margin:0;padding:12px 14px;background:var(--card);border-radius:8px;font-size:15px}
+blockquote p{margin:0 0 6px}blockquote footer{font-size:12px;color:var(--mut)}blockquote .dim{opacity:.3}
+.rec{margin:18px 0 6px}.rec h3{margin-bottom:4px}
+.rec dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;font-size:15px;margin:6px 0}
+.rec dt{color:var(--mut)}.rec dd{margin:0}
+@media (max-width:560px){h1{font-size:36px}table.sides{min-width:0}table.sides thead{display:none}table.sides,table.sides tbody,table.sides tr,table.sides th,table.sides td{display:block;width:auto}table.sides tbody th{width:auto;border:0;padding:14px 0 2px;font-size:16px}table.sides td{border:0;padding:2px 0 6px}table.sides tr{border-bottom:1px solid var(--line);padding-bottom:8px}table.sides td::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px}.rec dl{grid-template-columns:1fr}.rec dd{margin-bottom:6px}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+ol.src{font-size:14px}
+.pdf{margin-top:30px}
+.ft{max-width:760px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
 </style></head><body>
-<div class="topbar"><div class="wrap">
-  <span class="brand"><span class="logo"><img src="img/icon.png" alt=""></span><span>District <span class="r">Case Study</span></span></span>
-  <nav class="nav"><a href="#tldr">Summary</a><a href="#context">Context</a><a href="#numbers">Numbers</a><a href="#gap">FY30 gap</a><a href="#market">Market</a><a href="#voice">Reviews</a><a href="#problem">Problem</a><a href="#recs">Recommendations</a><a href="#metrics">Metrics</a><a href="#experiment">Experiment</a><a href="#risks">Risks</a></nav>
-  <button class="tgl" id="tgl" aria-label="Toggle theme">Light</button>
-</div></div>
-
-<div class="wrap">
-<section class="hero" id="top">
-  <div class="hero-top"><div class="hero-mark"><img src="img/icon.png" alt="District app icon"></div><div>
-    <h1>District by Zomato <span class="r">·</span> Case Study</h1>
-    <p class="tag">Eternal's going-out app for movies, events, dining and more. An independent product-analyst case study built from Eternal's reported results and 600 real Play Store reviews.</p></div></div>
-  <div class="qbox"><div class="k">The case question</div><p>District is growing 58% a year but still loses about ₹64 Cr a quarter. What has to be true for it to hit Eternal's FY30 target of $3B NOV and $150M adjusted EBITDA, and what should product do first?</p></div>
-  <div class="meta">
-    <a class="dl" href="case-study.pdf" download>↓ Case study PDF (3 pages)</a>
-    <a class="dl alt" href="../dash-district/">Open the dashboard →</a>
-    <span class="disc">Independent analysis · not affiliated with District or Eternal · as of Dec 2026</span>
-  </div>
-  <div class="chips">
-    <div class="chip"><b>₹3,259 Cr</b><span>NOV · Q2 FY27 (+58% YoY)</span></div>
-    <div class="chip"><b>−₹64 Cr</b><span>Adj. EBITDA · −2.0% of NOV</span></div>
-    <div class="chip"><b>₹304 Cr</b><span>Revenue · Q2 FY27 (+61%)</span></div>
-    <div class="chip"><b>~9.3%</b><span>Revenue ÷ NOV · derived</span></div>
-    <div class="chip"><b>$3B / $150M</b><span>FY30 NOV / adj. EBITDA goal</span></div>
-    <div class="chip"><b>4.16★</b><span>600 Play reviews · 17% 1★</span></div>
-  </div>
-</section>
-
-<section id="tldr"><div class="eyebrow">00 · Executive summary</div>
-  <h2 class="sec-h">The answer in one screen</h2>
-  <p class="sec-sub">District can probably reach the FY30 order-value target on its current growth. The harder part is margin: it has to move from −2% to +5% of NOV, and its most obvious margin levers (fees) are also its biggest source of 1-star reviews.</p>
-  <div class="tldr">
-    <div class="card"><h3>What I found</h3><ol>
-      <li><b>Growth isn't the problem.</b> NOV needs ~24% a year to reach $3B by FY30; it's growing 58%.</li>
-      <li><b>Losses have stopped growing.</b> Adjusted EBITDA has held at about −₹64 Cr for two quarters while NOV rose, so the margin improved from −4.7% to −2.0%.</li>
-      <li><b>The trust problem is at checkout.</b> Fee and refund reviews average 2.09★ and 1.49★, the lowest of any theme.</li></ol></div>
-    <div class="card b"><h3>What I'd do</h3><ol>
-      <li><b>Show the all-in price</b> from the seat map onwards, not at payment.</li>
-      <li><b>Fix refunds and mis-bookings</b> with a date-confirm step and a self-serve refund tracker.</li>
-      <li><b>Grow District Pay at dining</b>, the margin lever that doesn't depend on fees users hate.</li></ol></div>
-    <div class="card c"><h3>How I'd know it worked</h3><ol>
-      <li><b>Payment-step conversion</b> on ticketing (primary metric for rec 1).</li>
-      <li><b>Refund-related tickets per 1,000 bookings</b> and the share of 1★ reviews.</li>
-      <li><b>Reservation → District Pay attach rate</b> and contribution per dining booking.</li></ol></div>
-  </div>
-</section>
-
-<section id="context"><div class="eyebrow">01 · Context</div>
-  <h2 class="sec-h">What District is and how it makes money</h2>
-  <p class="sec-sub">Zomato launched District in November 2024, building on the movie and event ticketing it bought from Paytm. It puts dining, movies, events and other outings in one app, and lets diners pay the restaurant bill through District Pay.</p>
-  <div class="shots">
-    <figure><img src="img/s1.png" alt="District home screen with categories" loading="lazy"><figcaption>One app for movies, events, dining and more</figcaption></figure>
-    <figure><img src="img/s2.png" alt="Events discovery screen" loading="lazy"><figcaption>Event discovery by date and city</figcaption></figure>
-    <figure><img src="img/s3.png" alt="Dining discovery screen" loading="lazy"><figcaption>Dining discovery by mood and offers</figcaption></figure>
-    <figure><img src="img/s4.png" alt="Bill payment with split" loading="lazy"><figcaption>District Pay: pay and split the bill</figcaption></figure>
-  </div>
-  <p class="src-note" style="margin-top:8px">App screenshots from District's public store listing; they belong to Eternal.</p>
-  <div class="grid4" style="margin-top:16px">
-    <div class="card"><span class="num">REVENUE LINE 1</span><h3>Ticketing fees</h3><p>Convenience and booking fees on movie and event tickets. High volume, thin margin, and the most-criticised line.</p></div>
-    <div class="card"><span class="num">REVENUE LINE 2</span><h3>Dining &amp; District Pay</h3><p>Commission from restaurants on bills paid through the app, funded partly by discounts to diners.</p></div>
-    <div class="card"><span class="num">REVENUE LINE 3</span><h3>Events &amp; IP</h3><p>Eternal also runs its own events and festivals. Bigger revenue per event, but riskier.</p></div>
-    <div class="card"><span class="num">REVENUE LINE 4</span><h3>Pass &amp; ads</h3><p>District Pass (a 3-month membership with movie and dining savings), plus brand sponsorships and in-app ads.</p></div>
-  </div>
-  <div class="insight"><div class="k">Why this matters for the analysis</div><p>Revenue was about <b>9.3% of NOV</b> in Q2 FY27 (₹304 Cr ÷ ₹3,259 Cr, my calculation). With that thin a cut, small changes in conversion, fees and payment attach move profit a lot.</p></div>
-</section>
-
-<section id="numbers"><div class="eyebrow">02 · The numbers</div>
-  <h2 class="sec-h">Six quarters: NOV up, losses steady</h2>
-  <p class="sec-sub">Eternal reports District's net order value (NOV) and adjusted EBITDA each quarter. Some earlier quarters are worked back from reported growth rates or margins; those bars are lighter and labelled “implied”.</p>
-  <div class="grid2">
-    <div class="chart"><div class="ct">Net order value by quarter (₹ Cr)<span class="real">reported + implied</span></div><div class="cs">Lighter bars are implied from reported YoY growth or margin</div><div id="c-nov"></div></div>
-    <div class="chart"><div class="ct">Adjusted EBITDA margin (% of NOV)<span class="real">reported + implied</span></div><div class="cs">Loss in ₹ Cr in tooltip · closer to zero is better</div><div id="c-margin"></div></div>
-  </div>
-  <div class="card scroll" style="margin-top:16px;padding:6px 8px"><table class="tbl"><thead><tr><th>Quarter</th><th class="r">NOV (₹ Cr)</th><th class="r">Adj. EBITDA (₹ Cr)</th><th class="r">Margin</th><th>Basis</th></tr></thead><tbody id="t-q"></tbody></table></div>
-  <div class="insight"><div class="k">The read</div><p>From Q3 FY26 to Q2 FY27, NOV grew <b>27%</b> while the loss shrank from ₹121 Cr to ₹64 Cr. District is starting to get <b>operating leverage</b>: fixed costs spread over more orders. The question is whether that continues once growth slows.</p></div>
-</section>
-
-<section id="gap"><div class="eyebrow">03 · The FY30 gap</div>
-  <h2 class="sec-h">The NOV target is easier than the margin target</h2>
-  <p class="sec-sub">Eternal's stated goal for District is <b>$3B NOV and $150M adjusted EBITDA by FY30</b>. At ₹87 per dollar (my assumption), here's how far today's run-rate is from that.</p>
-  <div class="grid2">
-    <div class="card"><h3>NOV: 2× in about 3¼ years</h3>
-      <div class="scroll"><table class="tbl"><tbody>
-        <tr><td>FY30 target</td><td class="r">$3B ≈ ₹26,100 Cr / yr</td></tr>
-        <tr><td>Per quarter</td><td class="r">≈ ₹6,525 Cr</td></tr>
-        <tr><td>Q2 FY27 actual</td><td class="r">₹3,259 Cr</td></tr>
-        <tr><td>Multiple needed</td><td class="r"><b>2.0×</b></td></tr>
-        <tr><td>Growth needed (13 quarters)</td><td class="r"><b>~24% / yr</b></td></tr>
-        <tr><td>Growth today</td><td class="r" style="color:var(--pos)"><b>58% / yr</b></td></tr>
-      </tbody></table></div>
-      <p style="margin-top:10px">Even if growth more than halves, the NOV target is within reach.</p></div>
-    <div class="card"><h3>Margin: a 7-point swing</h3>
-      <div class="scroll"><table class="tbl"><tbody>
-        <tr><td>FY30 target</td><td class="r">$150M ≈ ₹1,305 Cr / yr</td></tr>
-        <tr><td>As % of target NOV</td><td class="r"><b>+5.0%</b></td></tr>
-        <tr><td>Q2 FY27 actual</td><td class="r"><b>−2.0%</b></td></tr>
-        <tr><td>Swing needed</td><td class="r" style="color:var(--neg)"><b>+7.0 points</b></td></tr>
-        <tr><td>Best margin so far</td><td class="r">−2.0%</td></tr>
-        <tr><td>Profitable quarters so far</td><td class="r">0</td></tr>
-      </tbody></table></div>
-      <p style="margin-top:10px">This is where the work is, and it runs straight into the checkout-trust problem below.</p></div>
-  </div>
-  <div class="chart" style="margin-top:16px"><div class="ct">One way to close the margin gap<span class="illus">illustrative</span></div><div class="cs">My hypothesis of where 7 points of margin could come from, in points of NOV. Not Eternal guidance.</div><div id="c-bridge"></div></div>
-  <div class="insight"><div class="k">The tension</div><p>The fastest-looking lever is <b>higher fees on tickets</b>. But fees are already the theme users rate lowest after refunds. My bridge leans on <b>marketing efficiency, ads and District Pay</b> instead, the levers that don't make the checkout experience worse.</p></div>
-</section>
-
-<section id="market"><div class="eyebrow">04 · Market</div>
-  <h2 class="sec-h">Up against a profitable incumbent</h2>
-  <p class="sec-sub">BookMyShow has been the default for tickets for years and is profitable. District's annualised revenue (₹304 Cr × 4 ≈ ₹1,216 Cr) is already about two-thirds of BookMyShow's FY25 revenue.</p>
-  <div class="card scroll" style="padding:6px 8px"><table class="tbl"><thead><tr><th></th><th>District (Eternal)</th><th>BookMyShow</th><th>Swiggy (Dineout / Scenes)</th></tr></thead><tbody>
-    <tr><td><b>Core strength</b></td><td>Zomato's user base, dining + payments</td><td>Movie habit, cinema partners, live events</td><td>Dining discovery from the Swiggy base</td></tr>
-    <tr><td><b>Scale</b></td><td>₹3,259 Cr NOV a quarter; ₹304 Cr revenue (Q2 FY27)</td><td>₹1,831 Cr revenue, ₹192 Cr profit (FY25)</td><td>Reported within Swiggy's out-of-home segment</td></tr>
-    <tr><td><b>Live events</b></td><td>Ticketing + own IP and festivals</td><td>₹756 Cr live-events revenue (FY25, +66%)</td><td>Smaller presence</td></tr>
-    <tr><td><b>Profitable?</b></td><td style="color:var(--neg)">No · −2.0% margin</td><td style="color:var(--pos)">Yes</td><td>—</td></tr>
-  </tbody></table></div>
-  <div class="grid2" style="margin-top:16px">
-    <div class="card"><h3>Where District can win</h3><p>Dining. A diner who books a table and then pays the bill in District gives it a payment it earns on and data no ticketing app has. Cross-selling from Zomato's food-delivery users costs very little.</p></div>
-    <div class="card"><h3>Where it's exposed</h3><p>Movies. Ticketing is a habit, BookMyShow owns it, and both apps charge similar fees. A bad refund experience is enough to send a user back.</p></div>
-  </div>
-</section>
-
-<section id="voice"><div class="eyebrow">05 · Voice of customer · real data</div>
-  <h2 class="sec-h">What 600 users said</h2>
-  <p class="sec-sub">A dated sample of <b>600 public Google Play reviews</b> (24 Oct – 16 Nov 2026). Reviews are self-selected and user names aren't stored. Themes are keyword-tagged and can overlap.</p>
-  <div class="grid2">
-    <div class="chart"><div class="ct">Star ratings<span class="real">real</span></div><div class="cs">600 reviews · average 4.16★</div><div id="c-stars"></div></div>
-    <div class="card"><h3>Themes, by average rating</h3><p class="src-note" style="margin:2px 0 6px">Mentions · share of reviews · average rating (lower = more pain)</p><div id="themes"></div></div>
-  </div>
-  <div class="grid2" style="margin-top:16px">
-    <div class="card"><h3>In their words</h3><p class="src-note" style="margin:2px 0 10px">Verbatim · 1★ unless marked</p>
-      <div class="quote">“We see discounts and offers everywhere but they don't show that it takes 90–100rs for booking charges… you are getting 100rs cashback which is already taken from you as booking charge.”<div class="src-note">Fees</div></div>
-      <div class="quote">“I was booking for tomorrow's ticket but when I pressed back button it automatically opened today's show and so I accidentally booked today's show and now I cannot even get a refund.”<div class="src-note">Mis-booking + refund</div></div>
-      <div class="quote">“Worst app which I ever seen, it not refunded my money.”<div class="src-note">Refund</div></div>
-      <div class="quote p">“District app is very reliable.”<div class="src-note">5★ · 13 found helpful</div></div></div>
-    <div class="card"><h3>What the shape tells me</h3><ul class="clean">
-      <li><b>Love it or hate it.</b> 71% of reviews are 5★ and 17% are 1★; only 12% are in between.</li>
-      <li><b>1-stars come from incidents, not the product idea.</b> Users who like the app still leave 1★ after a fee surprise, a failed refund or a wrong-date booking.</li>
-      <li><b>The worst themes are at checkout.</b> Cancellations (1.18★), refunds (1.49★) and fees (2.09★) all happen at or after payment.</li>
-      <li><b>Caveat:</b> the theme tagger was built across several apps, so a few small themes (like “wait / delay”) are approximate.</li></ul></div>
-  </div>
-</section>
-
-<section id="problem"><div class="eyebrow">06 · Problem definition</div>
-  <h2 class="sec-h">The core problem: checkout spends trust to earn margin</h2>
-  <p class="sec-sub">I broke the goal down to find where the review pain and the margin gap meet. The highlighted boxes are where both show up.</p>
-  <div class="card"><div class="tree">
-    <div class="lvl"><div class="node root"><b>Adjusted EBITDA margin: −2.0% → +5.0%</b><span class="src-note">FY30 goal</span></div></div>
-    <div class="lvl">
-      <div class="node"><b>Revenue per ₹ of NOV</b><span class="src-note">take rate ~9.3%</span></div>
-      <div class="node"><b>Cost per ₹ of NOV</b><span class="src-note">marketing, discounts, ops</span></div>
-      <div class="node"><b>NOV scale</b><span class="src-note">fixed-cost leverage</span></div></div>
-    <div class="lvl">
-      <div class="node hot"><b>Ticket fees</b><span class="src-note">fees 2.09★ · “scam” complaints</span></div>
-      <div class="node"><b>Dining / District Pay</b><span class="src-note">payment attach</span></div>
-      <div class="node hot"><b>Refunds &amp; support cost</b><span class="src-note">refunds 1.49★ · cancels 1.18★</span></div>
-      <div class="node"><b>Discounts &amp; cashback</b><span class="src-note">offers funded per order</span></div>
-      <div class="node hot"><b>Repeat rate</b><span class="src-note">a 1★ user rarely comes back</span></div></div>
-  </div></div>
-  <div class="insight"><div class="k">Problem statement</div><p>District earns its thin margin at checkout, but the way fees are revealed and refunds are handled there produces most of its 1-star reviews. That trust loss lowers repeat bookings, which makes growth more expensive to buy. Fixing checkout trust is the cheapest way to improve both margin and growth.</p></div>
-</section>
-
-<section id="recs"><div class="eyebrow">07 · Recommendations</div>
-  <h2 class="sec-h">Three things I'd ship, in order</h2>
-  <p class="sec-sub">Ordered by how directly each one attacks the problem above and how cheap it is to try. Sizing is illustrative and shows the assumptions so they can be checked against real data.</p>
-  <div style="display:flex;flex-direction:column;gap:14px">
-    <div class="rec"><div class="n">1</div><h3>Show the all-in price from the seat map onwards</h3>
-      <p><b>What:</b> Show the ticket price including the booking fee on the seat map and showtime list, with a one-tap breakdown, instead of adding the fee on the payment screen.</p>
-      <p><b>Why:</b> Fee complaints (2.09★) are about the surprise, not just the amount. Users compare the fee to the cashback they were promised and feel tricked.</p>
-      <div class="row"><span class="pill">Primary: payment-step conversion</span><span class="pill w">Guardrail: revenue per booking</span><span class="pill g">Effort: low</span></div></div>
-    <div class="rec"><div class="n">2</div><h3>Prevent mis-bookings and make refunds self-serve</h3>
-      <p><b>What:</b> A clear date-and-show confirm before payment, a short undo window where cinemas allow it, and a refund tracker showing status and expected date.</p>
-      <p><b>Why:</b> Cancellations (1.18★) and refunds (1.49★) are the two worst themes. Several reviews describe the back button changing the show date without the user noticing.</p>
-      <div class="row"><span class="pill">Primary: refund tickets per 1,000 bookings</span><span class="pill w">Guardrail: cancellation cost</span><span class="pill g">Effort: medium</span></div></div>
-    <div class="rec"><div class="n">3</div><h3>Prompt District Pay after every dining reservation</h3>
-      <p><b>What:</b> When a reservation's time arrives, prompt the user to pay the bill in District, with their offer already applied and bill-splitting ready.</p>
-      <p><b>Why:</b> Dining payments earn District a commission without adding a fee the user sees, and give it data on what diners actually spend.</p>
-      <div class="row"><span class="pill">Primary: reservation → Pay attach rate</span><span class="pill w">Guardrail: discount cost per bill</span><span class="pill g">Effort: medium</span></div></div>
-  </div>
-  <div class="card scroll" style="margin-top:16px;padding:6px 8px"><h3 style="padding:10px 10px 0">Rough sizing<span class="illus">illustrative</span></h3><table class="tbl"><thead><tr><th>Lever</th><th>Assumption (to test)</th><th class="r">Effect on quarterly NOV</th></tr></thead><tbody>
-    <tr><td><b>All-in price</b></td><td>Ticketing is ~40% of NOV; payment-step conversion rises 2 points from 60% (≈ +3.3% more completed bookings)</td><td class="r">≈ +₹43 Cr</td></tr>
-    <tr><td><b>Refunds &amp; mis-bookings</b></td><td>Half of refund-incident users would otherwise churn; fixing it keeps ~0.5% more repeat bookings</td><td class="r">≈ +₹16 Cr</td></tr>
-    <tr><td><b>District Pay prompt</b></td><td>Dining is ~35% of NOV and half of it is paid in-app today; the prompt lifts that from 50% to 55% of reservations</td><td class="r">≈ +₹114 Cr paid via District</td></tr>
-  </tbody></table><p class="src-note" style="padding:0 10px 10px">Base: Q2 FY27 NOV of ₹3,259 Cr. Category shares and conversion rates are my assumptions, not reported figures; the point is the method, which I'd rerun on real data.</p></div>
-</section>
-
-<section id="metrics"><div class="eyebrow">08 · Metrics &amp; instrumentation</div>
-  <h2 class="sec-h">How I'd measure it</h2>
-  <p class="sec-sub">A north-star metric, the inputs teams own, and guardrails so one number isn't improved by breaking another.</p>
-  <div class="grid3">
-    <div class="card"><span class="num">NORTH STAR</span><h3>Contribution-positive NOV</h3><p>NOV from bookings that make money after discounts, refunds and support. It rewards growth only when it pays.</p></div>
-    <div class="card"><span class="num">INPUTS</span><h3>What teams move</h3><ul class="clean"><li>Payment-step conversion</li><li>Repeat bookings in 60 days</li><li>Food → going-out cross-sell</li><li>District Pay attach rate</li></ul></div>
-    <div class="card"><span class="num">GUARDRAILS</span><h3>What must not break</h3><ul class="clean"><li>Revenue per booking</li><li>Refund tickets per 1,000 bookings</li><li>1★ share of new reviews</li><li>Discount cost per order</li></ul></div>
-  </div>
-  <div class="grid2" style="margin-top:16px">
-    <div class="card"><h3>Where users drop at checkout</h3><p class="src-note">SQL on an assumed event table <code>booking_events(user_id, session_id, step, ts, category)</code></p>
-<pre><span class="k">WITH</span> steps <span class="k">AS</span> (
-  <span class="k">SELECT</span> session_id,
-    MAX(step = <span class="c">'seat_selected'</span>)  <span class="k">AS</span> seat,
-    MAX(step = <span class="c">'fee_shown'</span>)      <span class="k">AS</span> fee,
-    MAX(step = <span class="c">'payment_success'</span>) <span class="k">AS</span> paid
-  <span class="k">FROM</span> booking_events
-  <span class="k">WHERE</span> category = <span class="c">'movies'</span>
-    <span class="k">AND</span> ts &gt;= CURRENT_DATE - 28
-  <span class="k">GROUP BY</span> session_id)
-<span class="k">SELECT</span>
-  SUM(seat) <span class="k">AS</span> seat_sessions,
-  ROUND(100.0*SUM(fee)/SUM(seat),1)  <span class="k">AS</span> pct_reach_fee,
-  ROUND(100.0*SUM(paid)/SUM(fee),1)  <span class="k">AS</span> pct_pay_after_fee
-<span class="k">FROM</span> steps;</pre></div>
-    <div class="card"><h3>Do refund incidents kill repeat bookings?</h3><p class="src-note">Compare 60-day repeat rate for users with and without a refund incident</p>
-<pre><span class="k">WITH</span> first_booking <span class="k">AS</span> (
-  <span class="k">SELECT</span> user_id, MIN(booked_at) <span class="k">AS</span> first_at
-  <span class="k">FROM</span> bookings <span class="k">GROUP BY</span> user_id),
-flagged <span class="k">AS</span> (
-  <span class="k">SELECT</span> f.user_id,
-    EXISTS (<span class="k">SELECT</span> 1 <span class="k">FROM</span> refund_requests r
-      <span class="k">WHERE</span> r.user_id = f.user_id
-        <span class="k">AND</span> r.created_at &lt; f.first_at + 7) <span class="k">AS</span> had_refund,
-    EXISTS (<span class="k">SELECT</span> 1 <span class="k">FROM</span> bookings b
-      <span class="k">WHERE</span> b.user_id = f.user_id
-        <span class="k">AND</span> b.booked_at <span class="k">BETWEEN</span> f.first_at + 7
-                            <span class="k">AND</span> f.first_at + 60) <span class="k">AS</span> repeated
-  <span class="k">FROM</span> first_booking f)
-<span class="k">SELECT</span> had_refund,
-  COUNT(*) <span class="k">AS</span> users,
-  ROUND(100.0*AVG(repeated::int),1) <span class="k">AS</span> repeat_60d_pct
-<span class="k">FROM</span> flagged <span class="k">GROUP BY</span> had_refund;</pre></div>
-  </div>
-</section>
-
-<section id="experiment"><div class="eyebrow">09 · Experiment design</div>
-  <h2 class="sec-h">The A/B test for recommendation 1</h2>
-  <p class="sec-sub">A test plan written the way I'd hand it to a PM and engineer. The baseline and effect size are assumptions to replace with real data.</p>
-  <div class="card"><div class="spec">
-    <div>Hypothesis</div><div>Showing the all-in price from the seat map onwards will raise payment-step conversion, because users won't be surprised by the fee.</div>
-    <div>Unit</div><div>User (not session), so returning users see one consistent price display.</div>
-    <div>Variants</div><div>A: fee added on the payment screen (today) · B: all-in price from seat map, with a breakdown on tap</div>
-    <div>Primary metric</div><div>Payment success ÷ sessions that reached the fee (movies)</div>
-    <div>Guardrails</div><div>Revenue per booking · seat-map → payment drop-off · refund requests within 7 days</div>
-    <div>Baseline (assumed)</div><div>60% payment-step conversion</div>
-    <div>Smallest effect worth shipping</div><div>+2 percentage points (60% → 62%)</div>
-    <div>Sample size</div><div><b class="mono">≈ 9,300 users per arm</b> (two-sided α = 0.05, power = 0.8)</div>
-    <div>Duration</div><div>At least 2 full weeks, to cover weekday and weekend movie patterns, even if the sample fills sooner</div>
-    <div>Decision rule</div><div>Ship B if conversion rises significantly and revenue per booking doesn't fall by more than 1%. If conversion rises but early seat-map drop-off also rises, test showing the fee only on the seat map.</div>
-  </div>
-  <details><summary>How the sample size is calculated</summary><p class="src-note" style="margin-top:8px">n per arm ≈ (z<sub>α/2</sub> + z<sub>β</sub>)² × [p₁(1−p₁) + p₂(1−p₂)] ÷ (p₂ − p₁)² = (1.96 + 0.84)² × (0.60×0.40 + 0.62×0.38) ÷ 0.02² = 7.84 × 0.4756 ÷ 0.0004 ≈ 9,322.</p></details></div>
-</section>
-
-<section id="risks"><div class="eyebrow">10 · Risks &amp; open questions</div>
-  <h2 class="sec-h">What could make this wrong</h2>
-  <div class="grid2">
-    <div class="card"><h3>Risks to District</h3><ul class="clean">
-      <li><b>Profitable incumbent</b> — BookMyShow can match fees and features while making money.</li>
-      <li><b>Events are lumpy</b> — owning IP and festivals adds big, uneven costs.</li>
-      <li><b>Discount dependence</b> — dining growth funded by offers may not survive their removal.</li>
-      <li><b>Fee scrutiny</b> — convenience fees on tickets draw consumer and regulator attention.</li></ul></div>
-    <div class="card"><h3>What would change my mind</h3><ul class="clean">
-      <li>If refund-incident users repeat at the same rate as others, rec 2 matters less for revenue (still worth it for trust).</li>
-      <li>If the fee surprise isn't where users drop (the first SQL above), rec 1 should move down the list.</li>
-      <li>If dining is a much smaller share of NOV than I assume, rec 3's sizing shrinks.</li>
-      <li>The review sample is a few weeks long; a longer window could show different themes.</li></ul></div>
-  </div>
-  <details open><summary>Sources &amp; method</summary>
-    <p class="src-note" style="margin-top:8px"><b>Reported:</b> Q2 FY27 NOV ₹3,259 Cr (+58%), adj. EBITDA −₹64 Cr (−2.0%), revenue ₹304 Cr (+61%); Q1 FY27 NOV ₹3,218 Cr (+59.8%), adj. EBITDA −₹65 Cr (year-ago −₹54 Cr); Q4 FY26 NOV ₹2,736 Cr (+46.5%), adj. EBITDA −₹81 Cr (−3.0%), revenue ₹277 Cr; Q3 FY26 adj. EBITDA −₹121 Cr (−4.7%); FY30 goal $3B NOV and $150M adj. EBITDA; BookMyShow FY25 revenue ₹1,831 Cr, profit ₹192 Cr, live events ₹756 Cr.</p>
-    <p class="src-note"><b>Implied (my calculation):</b> Q1 FY26 NOV ≈ ₹2,014 Cr and Q2 FY26 ≈ ₹2,063 Cr from reported YoY growth; Q2 FY26 adj. EBITDA ≈ −₹63 Cr (reported as ₹1 Cr less than Q2 FY27); Q3 FY26 NOV ≈ ₹2,574 Cr from its margin. Revenue ÷ NOV, the FY30 gap maths (₹87/$), the margin bridge and the sizing are my own analysis.</p>
-    <p class="src-note"><b>Reviews:</b> 600 public Google Play reviews, 24 Oct – 16 Nov 2026, keyword-tagged.</p>
-    <p class="src-note"><a href="https://yourstory.com/2026/10/eternal-q2-net-profit-rises-92-fy27-revenue-up-78-percent" target="_blank" rel="noopener">YourStory — Eternal Q2 FY27</a> · <a href="https://inc42.com/buzz/eternals-q2-profit-surges-92-yoy-to-₹125-cr/" target="_blank" rel="noopener">Inc42 — Eternal Q2 FY27</a> · <a href="https://www.indmoney.com/blog/stocks/eternal-results-blinkit-strongest-quarter" target="_blank" rel="noopener">INDmoney — Eternal Q1 FY27</a> · <a href="https://www.eternal.com/blog/q4fy26/" target="_blank" rel="noopener">Eternal — Q4 FY26 letter</a> · <a href="https://www.angelone.in/news/unlisted-companies/bookmyshow-parent-reports-192-crore-profit-as-live-events-scale-up" target="_blank" rel="noopener">Angel One — BookMyShow FY25</a> · <a href="https://district.in/policies/pass/faqs" target="_blank" rel="noopener">District Pass FAQ</a></p>
-  </details>
-</section>
-
-<footer>Independent case study by Diya Mittal (ex-Pocket FM, Scout). Company figures are reported or clearly marked as implied; the margin bridge, sizing and SQL are my own illustrative analysis. District, Zomato and Eternal and their marks belong to their owners.</footer>
+<header><a class="back" href="../">← Diya Mittal</a><button id="tg" aria-label="Switch theme">◐</button></header>
+<main><p class="kick">Teardown · by Zomato (Eternal)</p><h1>District</h1>
+<p>District is Eternal&#x27;s app for going out: movie and event tickets, table bookings at restaurants, and paying the restaurant bill through District Pay. It is growing fast (₹3,259 Cr of order value in Q2 FY27, up 58% on a year ago) and still loses money (−₹64 Cr adjusted EBITDA that quarter).</p>
+<p>I first wrote this up from 600 reviews and decided that booking fees were District&#x27;s biggest trust problem. When I re-ran it on 2,000 recent reviews and measured each complaint against all of them, that didn&#x27;t hold up. Fee complaints are 1.4% of reviews. The larger problem is what happens after a booking goes wrong, and part of that is decided by cinemas, not by District.</p>
+<h2>How the money works</h2><dl class="how">
+<dt>Movies</dt><dd>The ticket price goes to the cinema. District earns the convenience fee charged on top, and booking platforms commonly share part of that fee with the cinema. (A complaint to the CCI against BookMyShow alleged a 50% split; that was an allegation, not a finding.) Big chains like PVR INOX also sell through their own apps, so they are both District&#x27;s supplier and its competitor.</dd>
+<dt>Cancellations</dt><dd>Whether a movie ticket can be cancelled, and how much comes back, depends on the cinema&#x27;s rules. District can only refund what the cinema agrees to release.</dd>
+<dt>Dining</dt><dd>Restaurants pay District a commission on bills paid through District Pay. Diner discounts are funded by some mix of the restaurant, District and bank offers. This is the part of District that BookMyShow doesn&#x27;t have.</dd>
+<dt>Events</dt><dd>District sells tickets for outside organisers and also runs its own events. Its own events earn more per ticket, but District carries the risk if tickets don&#x27;t sell.</dd>
+</dl>
+<h2>Who wants what</h2><p class="note">Three sides have to work for this business: the people using it, the company, and the partners it depends on.</p>
+<div class="tw"><table class="sides"><thead><tr><th></th><th>Wants</th><th>Controls</th><th>Where it gets tense</th></tr></thead><tbody>
+<tr><th>Users</th><td data-l="Wants">The easiest way to get a seat or a table, a fair price, and money back when plans change.</td><td data-l="Controls">Which app they open. Switching to BookMyShow or a cinema&#x27;s own app takes seconds.</td><td data-l="Where it gets tense">Convenience fees and cancellation rules feel like District&#x27;s choice, even when the cinema sets them.</td></tr>
+<tr><th>District / Eternal</th><td data-l="Wants">More bookings per user at a positive margin. Eternal&#x27;s goal is +5% adjusted EBITDA on $3B of order value by FY30; today it is −2.0%.</td><td data-l="Controls">The app, offers and discounts, the fee within its cinema deals, support.</td><td data-l="Where it gets tense">Offers bring users in but cost margin. Cutting them helps margin but slows growth.</td></tr>
+<tr><th>Partners: cinemas, restaurants, organisers</th><td data-l="Wants">Full seats and tables at a fair cut. Cinemas would also like customers to book on their own apps.</td><td data-l="Controls">Inventory, prices, cancellation and refund rules.</td><td data-l="Where it gets tense">District needs their inventory to exist; they would rather own the customer relationship.</td></tr>
+</tbody></table></div>
+<h2>Numbers I could find</h2><div class="tw"><table><thead><tr><th>What</th><th class="val">Figure</th><th>Note</th></tr></thead><tbody>
+<tr><td>Order value (NOV), Q2 FY27</td><td class="val">₹3,259 Cr</td><td>+58% YoY <a href="#src1" class="ref">[1]</a></td></tr>
+<tr><td>Adjusted EBITDA, Q2 FY27</td><td class="val">−₹64 Cr</td><td>−2.0% of NOV <a href="#src1" class="ref">[1]</a></td></tr>
+<tr><td>Revenue, Q2 FY27</td><td class="val">₹304 Cr</td><td>+61% YoY <a href="#src2" class="ref">[2]</a></td></tr>
+<tr><td>Eternal&#x27;s FY30 goal for District</td><td class="val">$3B NOV / $150M adj. EBITDA</td><td>≈ +5% margin <a href="#src3" class="ref">[3]</a></td></tr>
+<tr><td>BookMyShow, FY25</td><td class="val">₹1,831 Cr revenue</td><td>₹192 Cr profit <a href="#src4" class="ref">[4]</a></td></tr>
+</tbody></table></div>
+<h3>District by quarter</h3>
+<figure><svg viewBox="0 0 640 280" role="img" aria-label="District NOV and margin by quarter"><line x1="62" x2="640" y1="246.0" y2="246.0" class="grid"/><text x="56" y="250.0" class="lab sm" text-anchor="end">0</text><line x1="62" x2="640" y1="184.3" y2="184.3" class="grid"/><text x="56" y="188.3" class="lab sm" text-anchor="end">1,000</text><line x1="62" x2="640" y1="122.6" y2="122.6" class="grid"/><text x="56" y="126.6" class="lab sm" text-anchor="end">2,000</text><line x1="62" x2="640" y1="60.9" y2="60.9" class="grid"/><text x="56" y="64.9" class="lab sm" text-anchor="end">3,000</text><rect x="80.9" y="121.7" width="56.8" height="124.3" class="bar imp"><title>Q1 FY26: NOV ₹2,014 Cr, adj. EBITDA ₹-54 Cr</title></rect><text x="109.3" y="116.7" class="lab sm" text-anchor="middle">-2.7%</text><text x="109.3" y="268" class="lab sm" text-anchor="middle">Q1 FY26</text><rect x="175.6" y="118.7" width="56.8" height="127.3" class="bar imp"><title>Q2 FY26: NOV ₹2,063 Cr, adj. EBITDA ₹-63 Cr</title></rect><text x="204.0" y="113.7" class="lab sm" text-anchor="middle">-3.1%</text><text x="204.0" y="268" class="lab sm" text-anchor="middle">Q2 FY26</text><rect x="270.3" y="87.1" width="56.8" height="158.9" class="bar imp"><title>Q3 FY26: NOV ₹2,574 Cr, adj. EBITDA ₹-121 Cr</title></rect><text x="298.7" y="82.1" class="lab sm" text-anchor="middle">-4.7%</text><text x="298.7" y="268" class="lab sm" text-anchor="middle">Q3 FY26</text><rect x="364.9" y="77.1" width="56.8" height="168.9" class="bar"><title>Q4 FY26: NOV ₹2,736 Cr, adj. EBITDA ₹-81 Cr</title></rect><text x="393.3" y="72.1" class="lab sm" text-anchor="middle">-3.0%</text><text x="393.3" y="268" class="lab sm" text-anchor="middle">Q4 FY26</text><rect x="459.6" y="47.4" width="56.8" height="198.6" class="bar"><title>Q1 FY27: NOV ₹3,218 Cr, adj. EBITDA ₹-65 Cr</title></rect><text x="488.0" y="42.4" class="lab sm" text-anchor="middle">-2.0%</text><text x="488.0" y="268" class="lab sm" text-anchor="middle">Q1 FY27</text><rect x="554.3" y="44.9" width="56.8" height="201.1" class="bar"><title>Q2 FY27: NOV ₹3,259 Cr, adj. EBITDA ₹-64 Cr</title></rect><text x="582.7" y="39.9" class="lab sm" text-anchor="middle">-2.0%</text><text x="582.7" y="268" class="lab sm" text-anchor="middle">Q2 FY27</text><text x="62" y="14" class="lab sm">₹ Cr of NOV (bars) · adj. EBITDA as % of NOV (labels)</text></svg><figcaption>Lighter bars: Eternal reported the margin, and I worked out order value from it (or the reverse for Q3 FY26). The rest are reported directly. Source: Eternal shareholder letters and results coverage.</figcaption></figure>
+<p>To reach $3B a year by FY30, quarterly order value has to roughly double from ₹3,259 Cr to about ₹6,500 Cr (at ₹87 to the dollar). That needs about 24% growth a year, and District is growing 58%. The margin is the harder part: it has to move from −2.0% to about +5.0% of order value, and District hasn&#x27;t had a profitable quarter yet.</p>
+<h2>Compared with similar apps</h2><p class="note">Google Play, December 2026. "1★ share" is out of all star ratings, not just written reviews.</p>
+<div class="tw"><table><thead><tr><th>App</th><th class="num">Rating</th><th class="num">Ratings</th><th class="num">1★ share</th><th>Installs</th></tr></thead><tbody>
+<tr class=me><td>District (this one)</td><td class="num">4.65</td><td class="num">202.1k</td><td class="num">4.2%</td><td>10,000,000+</td></tr>
+<tr><td>BookMyShow</td><td class="num">4.66</td><td class="num">4.56M</td><td class="num">2.5%</td><td>100,000,000+</td></tr>
+<tr><td>PVR Cinemas</td><td class="num">4.67</td><td class="num">295.3k</td><td class="num">3.3%</td><td>10,000,000+</td></tr>
+<tr><td>EazyDiner</td><td class="num">4.81</td><td class="num">230.6k</td><td class="num">1.7%</td><td>5,000,000+</td></tr>
+<tr><td>Swiggy</td><td class="num">4.52</td><td class="num">14.00M</td><td class="num">5.2%</td><td>100,000,000+</td></tr>
+</tbody></table></div>
+<h2>What the reviews say</h2>
+<p class="note">2,000 written reviews from Google Play, 18 Sep 2026 to 10 Dec 2026, newest first, all star ratings included. Every share below is out of all 2,000 reviews, not just the bad ones.</p>
+<figure><svg viewBox="0 0 640 130" role="img" aria-label="Star mix"><text x="0" y="22.0" class="lab">All 202.1k ratings</text><rect x="190.0" y="0" width="18.8" height="34" fill="var(--s1)"><title>1★ 4.2%</title></rect><rect x="208.8" y="0" width="3.1" height="34" fill="var(--s2)"><title>2★ 0.7%</title></rect><rect x="211.9" y="0" width="8.2" height="34" fill="var(--s3)"><title>3★ 1.8%</title></rect><rect x="220.1" y="0" width="56.1" height="34" fill="var(--s4)"><title>4★ 12.5%</title></rect><text x="248.1" y="22.0" class="in" text-anchor="middle">12%</text><rect x="276.2" y="0" width="363.8" height="34" fill="var(--s5)"><title>5★ 80.8%</title></rect><text x="458.1" y="22.0" class="in" text-anchor="middle">81%</text><text x="0" y="70.0" class="lab">2,000 written reviews</text><rect x="190.0" y="48" width="71.1" height="34" fill="var(--s1)"><title>1★ 15.8%</title></rect><text x="225.6" y="70.0" class="in" text-anchor="middle">16%</text><rect x="261.1" y="48" width="4.7" height="34" fill="var(--s2)"><title>2★ 1.1%</title></rect><rect x="265.8" y="48" width="8.8" height="34" fill="var(--s3)"><title>3★ 1.9%</title></rect><rect x="274.6" y="48" width="41.2" height="34" fill="var(--s4)"><title>4★ 9.2%</title></rect><text x="295.2" y="70.0" class="in" text-anchor="middle">9%</text><rect x="315.8" y="48" width="324.2" height="34" fill="var(--s5)"><title>5★ 72.0%</title></rect><text x="477.9" y="70.0" class="in" text-anchor="middle">72%</text><rect x="190" y="106" width="14" height="14" fill="var(--s1)"/><text x="205" y="118" class="lab sm">1★</text><rect x="270" y="106" width="14" height="14" fill="var(--s2)"/><text x="285" y="118" class="lab sm">2★</text><rect x="350" y="106" width="14" height="14" fill="var(--s3)"/><text x="365" y="118" class="lab sm">3★</text><rect x="430" y="106" width="14" height="14" fill="var(--s4)"/><text x="445" y="118" class="lab sm">4★</text><rect x="510" y="106" width="14" height="14" fill="var(--s5)"/><text x="525" y="118" class="lab sm">5★</text></svg><figcaption>People who write a review are angrier than people who only tap a star, so the written sample always looks worse. I read it for what people complain about, not for how many are unhappy.</figcaption></figure>
+<p>Across all 202,063 ratings District sits at 4.65★, with 4.2% one-star. The 2,000 newest written reviews are harsher, at 15.8% one-star. That gap is normal: people who bother to write are more often upset, which is why I measure everything against all reviews, not against the bad ones.</p>
+<p>No single complaint reaches 5% of reviews. The biggest group is trouble after booking: cancellations, refunds and money taken without a ticket add up to 4.7% of reviews as complaints. Fees are 1.4%. Discounts come up more as praise (7.5% of reviews) than as complaints (2.5%).</p>
+<div class="tw"><table class="themes"><thead><tr><th>Topic</th><th class="num">Mentioned</th><th class="num">Complaints</th><th class="num">Praise</th><th class="num">Avg ★</th><th>My read</th></tr></thead><tbody>
+<tr><td>After booking: cancel, refund or money deducted <span class="g">group</span></td><td class="num">5.2%</td><td class="num">4.7%</td><td class="num">0.3%</td><td class="num">1.30</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Cancellation</td><td class="num">3.4%</td><td class="num">3.2%</td><td class="num">0.2%</td><td class="num">1.22</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Refunds</td><td class="num">3.0%</td><td class="num">2.6%</td><td class="num">0.2%</td><td class="num">1.39</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>Discounts &amp; cashback</td><td class="num">10.2%</td><td class="num">2.5%</td><td class="num">7.5%</td><td class="num">3.88</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>Customer support</td><td class="num">2.4%</td><td class="num">2.1%</td><td class="num">0.2%</td><td class="num">1.46</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>Dining, bill pay &amp; Dine coins</td><td class="num">3.5%</td><td class="num">1.8%</td><td class="num">1.4%</td><td class="num">2.78</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>Fees &amp; charges</td><td class="num">2.1%</td><td class="num">1.4%</td><td class="num">0.7%</td><td class="num">2.21</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>Events &amp; entry</td><td class="num">2.1%</td><td class="num">0.9%</td><td class="num">1.2%</td><td class="num">3.19</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>App bugs / crashes / login</td><td class="num">1.1%</td><td class="num">0.7%</td><td class="num">0.3%</td><td class="num">2.41</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>Money deducted, no booking</td><td class="num">0.5%</td><td class="num">0.5%</td><td class="num">0.0%</td><td class="num">1.11</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>Ease of use</td><td class="num">6.9%</td><td class="num">0.4%</td><td class="num">6.3%</td><td class="num">4.59</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>Wrong show / info on app</td><td class="num">0.3%</td><td class="num">0.2%</td><td class="num">0.1%</td><td class="num">2.33</td><td><span class="f lo">Too small to call</span></td></tr>
+</tbody></table></div>
+<p class="note">Complaints = 1–2★ reviews that mention the topic; praise = 4–5★. My cut-offs: complaints in 3% or more of all reviews is a real issue, 1–3% is worth watching, under 1% is too small to call. "Group" rows combine topics and overlap with others. Reviews can mention more than one topic.</p>
+<p class="note">District replied to 12% of these reviews (45% of the 1–2★ ones). 60% of the reviews are three words or fewer.</p>
+<h3>In their words</h3><div class="quotes">
+<blockquote><p>ticket was booked. howver after few hours it got cancelled without any reason. there was no call to inform about the cancellation. just a simple msg that it got cancelled that too without any reason. there is no way you can reach out to customer support as ticket is already cancelled</p><footer>★<span class="dim">★★★★</span> · Sep 2026 · Cancellation</footer></blockquote>
+<blockquote><p>im really disappointing the app one movie tickets not cancelled for yourend no one book this application is very disappoint me this is chiting is app please not ues this app</p><footer>★<span class="dim">★★★★</span> · Oct 2026 · Cancellation</footer></blockquote>
+<blockquote><p>Absolutely pathetic! Money deducted, tickets not booked, and customer support is completely useless. No accountability, no proper assistance, and no resolution. If you can&#x27;t handle payments and bookings, what&#x27;s the point of running an app? A complete disgrace. Avoid this app!</p><footer>★<span class="dim">★★★★</span> · Nov 2026 · Refund / payment</footer></blockquote>
+<blockquote><p>didn&#x27;t like this app at all. I was booking for tomorrow&#x27;s ticket but when I pressed back button it automatically opened today&#x27;s show and so I accidentally booked today&#x27;s show and now I cannot even get a refund</p><footer>★<span class="dim">★★★★</span> · Nov 2026 · Refund / payment</footer></blockquote>
+<blockquote><p>Wow! Amazing app. I have been using BookMyShow for the last seven years. Recently, I found the District app and it has been an amazing experience with discounts and much more; I would highly recommend it to anyone who wants to book movie tickets, stand-up comedy shows, or any events with good discounts. 🤩</p><footer>★★★★★<span class="dim"></span> · Oct 2026 · Praise</footer></blockquote>
+<blockquote><p>District is an amazing app with a smooth and user-friendly interface. It makes discovering events, booking movie tickets, exploring restaurants, and finding exciting experiences so convenient. The booking process is simple, offers are great, and the overall experience is seamless. Definitely a must-have app for anyone who loves exploring new experiences. Highly recommended!</p><footer>★★★★★<span class="dim"></span> · Nov 2026 · Praise</footer></blockquote>
 </div>
-
-<div class="tt" id="tt"></div>
-<script>
-"use strict";
-var Q=[
- {q:"Q1 FY26",nov:2014,e:-54,imp:true,basis:"NOV implied from +59.8% YoY; EBITDA reported as year-ago"},
- {q:"Q2 FY26",nov:2063,e:-63,imp:true,basis:"NOV implied from +58% YoY; EBITDA implied"},
- {q:"Q3 FY26",nov:2574,e:-121,imp:true,basis:"EBITDA reported (−4.7%); NOV implied from margin"},
- {q:"Q4 FY26",nov:2736,e:-81,imp:false,basis:"Reported"},
- {q:"Q1 FY27",nov:3218,e:-65,imp:false,basis:"Reported"},
- {q:"Q2 FY27",nov:3259,e:-64,imp:false,basis:"Reported"}];
-var STARS=[104,7,7,56,426];
-var THEMES=[["Cancellations",22,3.7,1.18],["Payments & refunds",41,6.8,1.49],["Wait / delay",25,4.2,1.92],["Pricing & fees",44,7.3,2.09],["Support",28,4.7,2.11],["Service quality",94,15.7,2.62],["Booking / availability",64,10.7,2.92],["App / tech",204,34.0,3.58]];
-var BRIDGE=[["Today",-2.0,"start"],["Marketing & discount efficiency",2.5,"up"],["Ads & sponsorships",1.5,"up"],["District Pay & dining take",1.5,"up"],["Events / IP maturity",1.0,"up"],["Fixed-cost leverage",0.5,"up"],["FY30 goal",5.0,"end"]];
-var NS="http://www.w3.org/2000/svg";
-function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
-function cv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
-function txt(x,y,s,o){var t=el("text",Object.assign({x:x,y:y,"font-size":10.5,fill:cv("--second"),"font-family":cv("--font-b")},o||{}));t.textContent=s;return t;}
-var tt=document.getElementById("tt");
-function bind(n,h){n.addEventListener("mousemove",function(e){tt.innerHTML=h;tt.style.opacity="1";var x=Math.min(e.clientX+12,window.innerWidth-200);tt.style.left=x+"px";tt.style.top=(e.clientY+12)+"px";});n.addEventListener("mouseleave",function(){tt.style.opacity="0";});}
-function fmt(n){return n.toLocaleString("en-IN");}
-
-function nov(){var box=document.getElementById("c-nov"),W=460,H=240,L=8,R=8,T=26,B=34,ih=H-T-B,iw=W-L-R,max=3600,n=Q.length,slot=iw/n,bw=slot*0.62;
- var s=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"NOV by quarter"});
- s.appendChild(el("line",{x1:L,y1:T+ih,x2:W-R,y2:T+ih,stroke:cv("--grid")}));
- Q.forEach(function(d,i){var h=ih*d.nov/max,x=L+i*slot+(slot-bw)/2,y=T+ih-h;
-  var r=el("rect",{x:x,y:y,width:bw,height:h,rx:5,fill:cv("--brand"),opacity:d.imp?0.42:1});s.appendChild(r);
-  bind(r,"<b>"+d.q+"</b><br><span class='v'>₹"+fmt(d.nov)+" Cr</span><br>"+d.basis);
-  s.appendChild(txt(x+bw/2,y-7,"₹"+fmt(d.nov),{"text-anchor":"middle","font-size":10,fill:cv("--ink"),"font-family":cv("--font-m")}));
-  s.appendChild(txt(x+bw/2,H-12,d.q,{"text-anchor":"middle","font-size":9.5,fill:cv("--muted")}));});
- box.innerHTML="";box.appendChild(s);}
-
-function margin(){var box=document.getElementById("c-margin"),W=460,H=240,L=52,R=22,T=20,B=34,ih=H-T-B,iw=W-L-R,lo=-5.5,hi=0.5;
- var s=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Adjusted EBITDA margin by quarter"});
- function Y(v){return T+ih*(hi-v)/(hi-lo);}
- [0,-1,-2,-3,-4,-5].forEach(function(v){s.appendChild(el("line",{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:cv("--grid"),"stroke-dasharray":v===0?"":"3 4"}));s.appendChild(txt(L-6,Y(v)+3.5,v+"%",{"text-anchor":"end","font-size":9.5,fill:cv("--muted"),"font-family":cv("--font-m")}));});
- var step=iw/(Q.length-1),pts=Q.map(function(d,i){return [L+i*step,Y(100*d.e/d.nov),d];});
- s.appendChild(el("polyline",{points:pts.map(function(p){return p[0]+","+p[1];}).join(" "),fill:"none",stroke:cv("--brand-2"),"stroke-width":2.5,"stroke-linejoin":"round"}));
- pts.forEach(function(p){var d=p[2],m=100*d.e/d.nov,c=el("circle",{cx:p[0],cy:p[1],r:5.5,fill:d.imp?cv("--panel"):cv("--brand-2"),stroke:cv("--brand-2"),"stroke-width":2});s.appendChild(c);
-  bind(c,"<b>"+d.q+"</b><br><span class='v'>"+m.toFixed(1)+"% · −₹"+Math.abs(d.e)+" Cr</span><br>"+d.basis);
-  s.appendChild(txt(p[0],p[1]-11,m.toFixed(1)+"%",{"text-anchor":"middle","font-size":10,fill:cv("--ink"),"font-family":cv("--font-m")}));
-  s.appendChild(txt(p[0],H-12,d.q,{"text-anchor":"middle","font-size":9.5,fill:cv("--muted")}));});
- box.innerHTML="";box.appendChild(s);}
-
-function bridge(){var box=document.getElementById("c-bridge"),mob=window.innerWidth<620,W=mob?460:900,H=mob?300:250,L=34,R=10,T=22,B=mob?78:44,ih=H-T-B,iw=W-L-R,lo=-3,hi=6,n=BRIDGE.length,slot=iw/n,bw=slot*0.6;
- var s=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Illustrative margin bridge from minus 2 to plus 5 percent"});
- function Y(v){return T+ih*(hi-v)/(hi-lo);}
- [-2,0,2,4,6].forEach(function(v){s.appendChild(el("line",{x1:L,y1:Y(v),x2:W-R,y2:Y(v),stroke:cv("--grid"),"stroke-dasharray":v===0?"":"3 4"}));s.appendChild(txt(L-6,Y(v)+3.5,v+"%",{"text-anchor":"end","font-size":9.5,fill:cv("--muted"),"font-family":cv("--font-m")}));});
- var run=0;BRIDGE.forEach(function(b,i){var a,z,col,x=L+i*slot+(slot-bw)/2;
-  if(b[2]==="start"){a=0;z=b[1];run=b[1];col=cv("--neg");}else if(b[2]==="end"){a=0;z=b[1];col=cv("--pos");}else{a=run;z=run+b[1];run=z;col=cv("--brand");}
-  var y1=Y(Math.max(a,z)),y2=Y(Math.min(a,z)),r=el("rect",{x:x,y:y1,width:bw,height:Math.max(y2-y1,2),rx:4,fill:col,opacity:b[2]==="up"?0.85:1});s.appendChild(r);
-  bind(r,"<b>"+b[0]+"</b><br><span class='v'>"+(b[2]==="up"?"+"+b[1].toFixed(1)+" pts":b[1].toFixed(1)+"%")+"</span>");
-  s.appendChild(txt(x+bw/2,y1-6,(b[2]==="up"?"+":"")+b[1].toFixed(1),{"text-anchor":"middle","font-size":10,fill:cv("--ink"),"font-family":cv("--font-m")}));
-  var words=b[0].split(" "),lines=[],cur="";words.forEach(function(w){if((cur+" "+w).trim().length>(mob?10:16)){lines.push(cur.trim());cur=w;}else cur=(cur+" "+w).trim();});lines.push(cur);
-  lines.slice(0,4).forEach(function(l,j){s.appendChild(txt(x+bw/2,Y(-3)+14+j*11,l,{"text-anchor":"middle","font-size":mob?9:9.5,fill:cv("--muted")}));});});
- box.innerHTML="";box.appendChild(s);}
-
-function stars(){var box=document.getElementById("c-stars"),W=460,rh=34,H=5*rh+4,tot=STARS.reduce(function(a,b){return a+b;},0),max=Math.max.apply(null,STARS);
- var s=el("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Star rating distribution"});
- for(var k=5;k>=1;k--){var v=STARS[k-1],i=5-k,y=i*rh+4,w=(W-120)*v/max,col=k>=4?cv("--pos"):k===1?cv("--neg"):cv("--muted");
-  s.appendChild(txt(28,y+17,k+"★",{"text-anchor":"end","font-size":11.5,fill:cv("--ink"),"font-family":cv("--font-m")}));
-  var r=el("rect",{x:38,y:y,width:Math.max(w,3),height:22,rx:5,fill:col,opacity:0.9});s.appendChild(r);
-  bind(r,"<b>"+k+"★</b><br><span class='v'>"+v+" reviews · "+(100*v/tot).toFixed(1)+"%</span>");
-  s.appendChild(txt(38+Math.max(w,3)+8,y+15.5,v+" · "+(100*v/tot).toFixed(0)+"%",{"font-size":10.5,fill:cv("--second"),"font-family":cv("--font-m")}));}
- box.innerHTML="";box.appendChild(s);}
-
-function themes(){var box=document.getElementById("themes"),h="";
- THEMES.forEach(function(t){var col=t[3]<2.2?"var(--neg)":t[3]<3?"var(--warn)":"var(--second)";
-  h+='<div class="theme"><span>'+t[0].replace("&","&amp;")+'</span><span class="src-note" style="white-space:nowrap">'+t[1]+' · '+t[2].toFixed(1)+'% · <b style="color:'+col+'">'+t[3].toFixed(2)+'★</b></span><div class="bar"><i style="width:'+(100*(t[3]-1)/4).toFixed(0)+'%;background:'+col+'"></i></div></div>';});
- box.innerHTML=h;}
-
-function table(){var h="";Q.forEach(function(d){h+="<tr><td><b>"+d.q+"</b></td><td class='r'>"+(d.imp?"≈":"")+fmt(d.nov)+"</td><td class='r'>"+(d.q==="Q2 FY26"?"≈":"")+"−"+Math.abs(d.e)+"</td><td class='r'>"+(100*d.e/d.nov).toFixed(1)+"%</td><td>"+d.basis+"</td></tr>";});document.getElementById("t-q").innerHTML=h;}
-
-function renderAll(){nov();margin();bridge();stars();themes();}
-var root=document.documentElement,tg=document.getElementById("tgl");
-function dark(){var t=root.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;}
-function lab(){tg.textContent=dark()?"Light":"Dark";}
-try{var sv=localStorage.getItem("td_district");if(sv)root.setAttribute("data-theme",sv);}catch(e){}
-tg.addEventListener("click",function(){var nd=!dark();root.setAttribute("data-theme",nd?"dark":"light");try{localStorage.setItem("td_district",nd?"dark":"light");}catch(e){}lab();renderAll();});
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(!root.getAttribute("data-theme")){lab();renderAll();}});
-var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(bridge,150);});
-table();lab();renderAll();
-</script>
-</body></html>
+<h2>What I'd do</h2>
+<section class="rec"><h3>1. Show the cinema&#x27;s cancellation rule on the seat screen</h3><p>Before payment, show whether this show can be cancelled, until when, and how much comes back, and say that the cinema sets the rule.</p><dl>
+<dt>Why</dt><dd>Cancellation complaints are 3.2% of reviews, averaging 1.22★. Many say they only found out after paying that the option didn&#x27;t exist.</dd>
+<dt>Who controls it</dt><dd>District controls the display. The rule itself belongs to the cinema, so District needs its cancellation data from each chain.</dd>
+<dt>Trade-off</dt><dd>Some users may not book a show they can&#x27;t cancel. Seat-to-payment conversion has to be the guardrail.</dd>
+<dt>How I'd measure it</dt><dd>Cancellation-related support tickets per 1,000 bookings; seat-to-payment conversion.</dd>
+</dl></section>
+<section class="rec"><h3>2. Grow bill payments at restaurants, carefully</h3><p>After a table booking, prompt the diner to pay the bill in District with their offer already applied.</p><dl>
+<dt>Why</dt><dd>Dining comes up in 3.5% of reviews with a mixed 2.78★: offers are liked, but conditions (like the minimum bill for Dine coins) confuse people. Dine coins themselves are only 0.2%, so this is a watch item.</dd>
+<dt>Who controls it</dt><dd>District runs the prompt; restaurants decide whether the commission is worth it.</dd>
+<dt>Trade-off</dt><dd>Restaurants pay commission on every bill. District has to show them it brings repeat diners, or they will push diners to pay at the counter.</dd>
+<dt>How I'd measure it</dt><dd>Share of table bookings paid through District; repeat visits per restaurant.</dd>
+</dl></section>
+<section class="rec"><h3>3. Answer more of the bad reviews, and point them to a status page</h3><p>Reply to 1★ and 2★ reviews with a link to a self-serve status page for cancellations and refunds.</p><dl>
+<dt>Why</dt><dd>District replied to 45% of its 1–2★ reviews in this sample. Swish, Uni and Snitch reply to 97–99%. Support complaints are 2.1% of reviews.</dd>
+<dt>Who controls it</dt><dd>Fully in District&#x27;s hands.</dd>
+<dt>Trade-off</dt><dd>Small: a few people&#x27;s time plus a status page.</dd>
+<dt>How I'd measure it</dt><dd>Reply rate on 1–2★ reviews; share of reviewers who update their rating.</dd>
+</dl></section>
+<h2>What I wouldn't do</h2><dl class="how">
+<dt>Cut or remove the convenience fee</dt><dd>Fee complaints are 1.4% of reviews, and the fee is District&#x27;s main ticketing income, partly shared with cinemas. Cutting it would hurt the margin with weak evidence behind it.</dd>
+<dt>Show the all-in price from the first screen (my earlier recommendation)</dt><dd>I based this on a 600-review sample where I compared fee complaints to other bad reviews instead of to all reviews. On 2,000 reviews the evidence is too thin to justify a test that could lower conversion. Whether drip pricing meets India&#x27;s 2023 dark-patterns guidelines is a separate legal question.</dd>
+</dl><h2>What I don't know</h2><ul>
+<li>I can&#x27;t see booking data, so I don&#x27;t know how many bookings are cancelled or refunded.</li>
+<li>Eternal doesn&#x27;t report District&#x27;s order value by category (movies, dining, events).</li>
+<li>Cancellation terms differ by cinema chain, and I haven&#x27;t mapped them.</li>
+<li>The review sample covers 18 Sep – 10 Dec 2026 only.</li>
+</ul>
+<h2>Sources</h2><ol class="src">
+<li id="src1"><a href="https://yourstory.com/2026/10/eternal-q2-net-profit-rises-92-fy27-revenue-up-78-percent" rel="noopener" target="_blank">YourStory — Eternal Q2 FY27</a></li>
+<li id="src2"><a href="https://inc42.com/buzz/eternals-q2-profit-surges-92-yoy-to-₹125-cr/" rel="noopener" target="_blank">Inc42 — Eternal Q2 FY27</a></li>
+<li id="src3"><a href="https://www.eternal.com/blog/q4fy26/" rel="noopener" target="_blank">Eternal — Q4 FY26 shareholder letter</a></li>
+<li id="src4"><a href="https://www.angelone.in/news/unlisted-companies/bookmyshow-parent-reports-192-crore-profit-as-live-events-scale-up" rel="noopener" target="_blank">Angel One — BookMyShow FY25</a></li>
+<li id="src5"><a href="https://taxguru.in/wp-content/uploads/2022/06/In-re-Vijay-Gopal-Vs-Big-Tree-Entertainment-Pvt.-Ltd.-CCI.pdf" rel="noopener" target="_blank">CCI — Vijay Gopal vs Big Tree Entertainment</a></li>
+<li>Google Play reviews and ratings for District and the apps compared above, pulled December 2026.</li></ol>
+<p class="pdf"><a href="case-study.pdf">Download as PDF</a></p></main>
+<footer class="ft">Diya Mittal · independent analysis, not affiliated with District.</footer>
+<script>(function(){var k='td_district',r=document.documentElement;try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(x){}
+document.getElementById('tg').onclick=function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d=='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(x){}}})();</script></body></html>

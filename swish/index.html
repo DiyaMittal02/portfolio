@@ -1,0 +1,146 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swish teardown · Diya Mittal</title><meta name="description" content="Swish: how it makes money, what users, the company and partners each want, peers, and what 2,000 Play Store reviews say.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#fbfaf7;--fg:#1f1d1a;--mut:#6b665e;--line:#e4e0d8;--card:#f3f0ea;--ac:#c8461c;
+--s1:#c8553d;--s2:#e08e5c;--s3:#d9c27a;--s4:#8fb98b;--s5:#4f8f5f;--hi:#b3402a;--md:#a06d12;--lo:#7a756c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161513;--fg:#ebe7df;--mut:#a39d92;--line:#33302b;--card:#201e1b;--ac:#ff6a3d;
+--s1:#d9684f;--s2:#e39a6c;--s3:#d6c27e;--s4:#93c08f;--s5:#5fa570;--hi:#ec7a62;--md:#d9a441;--lo:#9a958b}}
+:root[data-theme="dark"]{--bg:#161513;--fg:#ebe7df;--mut:#a39d92;--line:#33302b;--card:#201e1b;--ac:#ff6a3d;
+--s1:#d9684f;--s2:#e39a6c;--s3:#d6c27e;--s4:#93c08f;--s5:#5fa570;--hi:#ec7a62;--md:#d9a441;--lo:#9a958b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+header{max-width:760px;margin:0 auto;padding:18px 16px 0;display:flex;justify-content:space-between;align-items:center}
+.back{color:var(--mut);text-decoration:none;font-size:14px}
+#tg{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:2px 9px;cursor:pointer;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.kick{color:var(--mut);font-size:14px;margin:28px 0 0}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;margin:4px 0 18px;color:var(--ac)}
+h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:26px;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--ac)}
+.note{color:var(--mut);font-size:14px}
+dl.how dt{font-weight:600;margin-top:12px}dl.how dd{margin:2px 0 0}
+.tw{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--mut);font-weight:500;font-size:13px}
+.val{font-weight:600}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.sides{min-width:620px}table.sides tbody th{font-weight:600;width:20%}
+table.themes{min-width:600px}
+tr.me td{font-weight:600}
+.ref{font-size:12px;text-decoration:none}
+.f{font-size:12px;font-weight:600;white-space:nowrap}.f.hi{color:var(--hi)}.f.md{color:var(--md)}.f.lo{color:var(--lo)}
+.g{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-weight:400}
+figure{margin:16px 0 18px}figure svg{width:100%;height:auto;display:block}
+figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+svg .lab{fill:var(--fg);font:16px Inter,sans-serif}svg .lab.sm{font-size:14px;fill:var(--mut)}
+svg .in{fill:#fff;font:600 15px Inter,sans-serif}
+svg .grid{stroke:var(--line)}svg .bar{fill:var(--ac)}svg .bar.imp{fill:var(--ac);opacity:.45}
+.quotes{display:grid;gap:12px}
+blockquote{margin:0;padding:12px 14px;background:var(--card);border-radius:8px;font-size:15px}
+blockquote p{margin:0 0 6px}blockquote footer{font-size:12px;color:var(--mut)}blockquote .dim{opacity:.3}
+.rec{margin:18px 0 6px}.rec h3{margin-bottom:4px}
+.rec dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;font-size:15px;margin:6px 0}
+.rec dt{color:var(--mut)}.rec dd{margin:0}
+@media (max-width:560px){h1{font-size:36px}table.sides{min-width:0}table.sides thead{display:none}table.sides,table.sides tbody,table.sides tr,table.sides th,table.sides td{display:block;width:auto}table.sides tbody th{width:auto;border:0;padding:14px 0 2px;font-size:16px}table.sides td{border:0;padding:2px 0 6px}table.sides tr{border-bottom:1px solid var(--line);padding-bottom:8px}table.sides td::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px}.rec dl{grid-template-columns:1fr}.rec dd{margin-bottom:6px}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+ol.src{font-size:14px}
+.pdf{margin-top:30px}
+.ft{max-width:760px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+</style></head><body>
+<header><a class="back" href="../">← Diya Mittal</a><button id="tg" aria-label="Switch theme">◐</button></header>
+<main><p class="kick">Teardown · 10-minute food delivery</p><h1>Swish</h1>
+<p>Swish delivers food in about 10 minutes by cooking it in its own small kitchens close to customers. It started in Bengaluru and now also runs in Gurugram, Noida, Delhi and Ghaziabad. It raised $38M in March 2026 and about $24M more in September. Inc42 reports FY26 revenue close to ₹50 Cr and a ₹91 Cr loss.</p>
+<p>Swish has the biggest gap in my set between its star rating and its written reviews: 4.67★ across 26,772 ratings, but 3.22★ and 40% one-star across its 2,000 newest written reviews.</p>
+<h2>How the money works</h2><dl class="how">
+<dt>Own kitchens</dt><dd>Swish cooks its own menu, so it keeps the whole food margin instead of a commission. It also carries all the costs: kitchen rent, cooks, wasted food and riders.</dd>
+<dt>Distance</dt><dd>Ten minutes only works within about 1.5–2 km of a kitchen. Every new area needs a new kitchen, so Swish can&#x27;t just switch on a city the way an aggregator can.</dd>
+<dt>What decides profit</dt><dd>Orders per kitchen per day. A kitchen&#x27;s costs are mostly fixed, so a half-empty kitchen loses money on every order.</dd>
+<dt>Swish Go</dt><dd>Swish has started testing third-party restaurants on the app, which moves it partly towards the Zomato and Swiggy model.</dd>
+</dl>
+<h2>Who wants what</h2><p class="note">Three sides have to work for this business: the people using it, the company, and the partners it depends on.</p>
+<div class="tw"><table class="sides"><thead><tr><th></th><th>Wants</th><th>Controls</th><th>Where it gets tense</th></tr></thead><tbody>
+<tr><th>Users</th><td data-l="Wants">Hot food quickly at a fair price.</td><td data-l="Controls">They compare every order with Zomato, Swiggy and Zepto Cafe.</td><td data-l="Where it gets tense">10 minutes is the promise; a 40-minute order feels worse on Swish than on an app that never promised 10.</td></tr>
+<tr><th>Swish</th><td data-l="Wants">Enough orders per kitchen to cover fixed costs, in more areas.</td><td data-l="Controls">Menu, kitchen locations, prices, referral offers, ads.</td><td data-l="Where it gets tense">Ads bring installs from areas Swish doesn&#x27;t serve yet.</td></tr>
+<tr><th>Partners: riders, landlords, (soon) restaurants</th><td data-l="Wants">Riders want steady orders; restaurants on Swish Go will want low commission.</td><td data-l="Controls">Rider availability at peak hours; restaurant terms.</td><td data-l="Where it gets tense">Fast delivery needs riders waiting near kitchens even when orders are slow.</td></tr>
+</tbody></table></div>
+<h2>Numbers I could find</h2><div class="tw"><table><thead><tr><th>What</th><th class="val">Figure</th><th>Note</th></tr></thead><tbody>
+<tr><td>Funding, Mar 2026</td><td class="val">$38M</td><td>$139M valuation <a href="#src1" class="ref">[1]</a></td></tr>
+<tr><td>Funding, Sep 2026</td><td class="val">~$24M</td><td>led by Bertelsmann India <a href="#src2" class="ref">[2]</a></td></tr>
+<tr><td>FY26 revenue</td><td class="val">~₹50 Cr</td><td>loss ~₹91 Cr <a href="#src3" class="ref">[3]</a></td></tr>
+<tr><td>Cities</td><td class="val">5</td><td>Bengaluru + Delhi NCR <a href="#src1" class="ref">[1]</a></td></tr>
+</tbody></table></div>
+<h2>Compared with similar apps</h2><p class="note">Google Play, December 2026. "1★ share" is out of all star ratings, not just written reviews.</p>
+<div class="tw"><table><thead><tr><th>App</th><th class="num">Rating</th><th class="num">Ratings</th><th class="num">1★ share</th><th>Installs</th></tr></thead><tbody>
+<tr class=me><td>Swish (this one)</td><td class="num">4.67</td><td class="num">26.8k</td><td class="num">4.9%</td><td>1,000,000+</td></tr>
+<tr><td>Zepto</td><td class="num">4.67</td><td class="num">5.10M</td><td class="num">4.6%</td><td>100,000,000+</td></tr>
+<tr><td>Swiggy</td><td class="num">4.52</td><td class="num">14.00M</td><td class="num">5.2%</td><td>100,000,000+</td></tr>
+<tr><td>Zomato</td><td class="num">4.58</td><td class="num">15.35M</td><td class="num">4.0%</td><td>100,000,000+</td></tr>
+</tbody></table></div>
+<h2>What the reviews say</h2>
+<p class="note">2,000 written reviews from Google Play, 9 Mar 2026 to 10 Dec 2026, newest first, all star ratings included. Every share below is out of all 2,000 reviews, not just the bad ones.</p>
+<figure><svg viewBox="0 0 640 130" role="img" aria-label="Star mix"><text x="0" y="22.0" class="lab">All 26.8k ratings</text><rect x="190.0" y="0" width="22.1" height="34" fill="var(--s1)"><title>1★ 4.9%</title></rect><rect x="212.1" y="0" width="1.8" height="34" fill="var(--s2)"><title>2★ 0.4%</title></rect><rect x="213.8" y="0" width="6.5" height="34" fill="var(--s3)"><title>3★ 1.4%</title></rect><rect x="220.4" y="0" width="42.3" height="34" fill="var(--s4)"><title>4★ 9.4%</title></rect><text x="241.5" y="22.0" class="in" text-anchor="middle">9%</text><rect x="262.7" y="0" width="377.3" height="34" fill="var(--s5)"><title>5★ 83.9%</title></rect><text x="451.3" y="22.0" class="in" text-anchor="middle">84%</text><text x="0" y="70.0" class="lab">2,000 written reviews</text><rect x="190.0" y="48" width="179.6" height="34" fill="var(--s1)"><title>1★ 39.9%</title></rect><text x="279.8" y="70.0" class="in" text-anchor="middle">40%</text><rect x="369.6" y="48" width="11.5" height="34" fill="var(--s2)"><title>2★ 2.5%</title></rect><rect x="381.0" y="48" width="11.2" height="34" fill="var(--s3)"><title>3★ 2.5%</title></rect><rect x="392.3" y="48" width="25.2" height="34" fill="var(--s4)"><title>4★ 5.6%</title></rect><rect x="417.5" y="48" width="222.5" height="34" fill="var(--s5)"><title>5★ 49.5%</title></rect><text x="528.7" y="70.0" class="in" text-anchor="middle">49%</text><rect x="190" y="106" width="14" height="14" fill="var(--s1)"/><text x="205" y="118" class="lab sm">1★</text><rect x="270" y="106" width="14" height="14" fill="var(--s2)"/><text x="285" y="118" class="lab sm">2★</text><rect x="350" y="106" width="14" height="14" fill="var(--s3)"/><text x="365" y="118" class="lab sm">3★</text><rect x="430" y="106" width="14" height="14" fill="var(--s4)"/><text x="445" y="118" class="lab sm">4★</text><rect x="510" y="106" width="14" height="14" fill="var(--s5)"/><text x="525" y="118" class="lab sm">5★</text></svg><figcaption>People who write a review are angrier than people who only tap a star, so the written sample always looks worse. I read it for what people complain about, not for how many are unhappy.</figcaption></figure>
+<p>Taste is both the biggest praise (10.4% of reviews) and a big complaint (7.8%), so food quality is inconsistent rather than bad. Three things are clear problems: support (5.2% of reviews complain), people outside the delivery area (4.8%), and orders arriving well after the 10-minute promise (4.3%).</p>
+<p>The one-star share stayed between 33% and 42% every month from May to November 2026, so this isn&#x27;t one bad week. Swish replies to 97% of reviews, so the complaints are getting seen; they just aren&#x27;t getting fixed.</p>
+<div class="tw"><table class="themes"><thead><tr><th>Topic</th><th class="num">Mentioned</th><th class="num">Complaints</th><th class="num">Praise</th><th class="num">Avg ★</th><th>My read</th></tr></thead><tbody>
+<tr><td>Taste &amp; food quality</td><td class="num">18.6%</td><td class="num">7.8%</td><td class="num">10.4%</td><td class="num">3.27</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Customer support</td><td class="num">5.9%</td><td class="num">5.2%</td><td class="num">0.6%</td><td class="num">1.42</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Service area</td><td class="num">5.2%</td><td class="num">4.8%</td><td class="num">0.3%</td><td class="num">1.33</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Speed / on-time</td><td class="num">11.3%</td><td class="num">4.5%</td><td class="num">6.7%</td><td class="num">3.38</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Late against the promise <span class="g">group</span></td><td class="num">6.0%</td><td class="num">4.3%</td><td class="num">1.4%</td><td class="num">2.03</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Price &amp; portion</td><td class="num">7.1%</td><td class="num">3.0%</td><td class="num">4.0%</td><td class="num">3.27</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>Refunds</td><td class="num">3.0%</td><td class="num">2.7%</td><td class="num">0.1%</td><td class="num">1.25</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>App bugs / crashes / login</td><td class="num">2.6%</td><td class="num">2.2%</td><td class="num">0.2%</td><td class="num">1.57</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>Wrong / missing items</td><td class="num">1.6%</td><td class="num">1.4%</td><td class="num">0.2%</td><td class="num">1.64</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>Menu variety</td><td class="num">1.1%</td><td class="num">0.6%</td><td class="num">0.6%</td><td class="num">3.04</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>Ease of use</td><td class="num">1.1%</td><td class="num">0.3%</td><td class="num">0.7%</td><td class="num">3.71</td><td><span class="f lo">Too small to call</span></td></tr>
+</tbody></table></div>
+<p class="note">Complaints = 1–2★ reviews that mention the topic; praise = 4–5★. My cut-offs: complaints in 3% or more of all reviews is a real issue, 1–3% is worth watching, under 1% is too small to call. "Group" rows combine topics and overlap with others. Reviews can mention more than one topic.</p>
+<p class="note">Swish replied to 97% of these reviews (97% of the 1–2★ ones). 34% of the reviews are three words or fewer.</p>
+<h3>In their words</h3><div class="quotes">
+<blockquote><p>this app has stolen my money. I had put money in the app&#x27;s wallet but now it&#x27;s not letting me place order, it&#x27;s saying &quot;back at 8 am&quot; and then later &quot;unserviceable area&quot; even though I have placed order from this area before</p><footer>★<span class="dim">★★★★</span> · Mar 2026 · Not in my area</footer></blockquote>
+<blockquote><p>&quot;Horrible experience! Ordered pasta and the delivery guy refused to deliver to my location, citing it was on the other side despite me being clear about my address. Claimed it was almost curfew time 😒. App promised doorstep delivery but didn&#x27;t live up to it. Got a refund but still disappointed. 😊&quot;</p><footer>★<span class="dim">★★★★</span> · Mar 2026 · Not in my area</footer></blockquote>
+<blockquote><p>Pathetic Service. Everytime it promises to deliver food in 10 mins but I end up waiting 40 mins. Post that Delivery guy calls that the food has been stolen by locals. Today, the item was missing in my order. I am.just waiting for the refund. will uninstall the app asap.</p><footer>★<span class="dim">★★★★</span> · Mar 2026 · Speed</footer></blockquote>
+<blockquote><p>10 min delivery is false hope.They dont deliver within 10-20 minutes.I ordered two times recently and both the times the food was delivered 40 to 45 minutes late. This needs to be fixed but the quality and quantity of the food is good,they need to improve on the delivery.</p><footer>★<span class="dim">★★★★</span> · May 2026 · Speed</footer></blockquote>
+<blockquote><p>amazing app, delivers on time, food is always freshly made, no much unnecessary taxes and charges....love it. Just love it💫.... Add more items if you can, and momos are very pricey😅...thank you</p><footer>★★★★★<span class="dim"></span> · Jul 2026 · Praise</footer></blockquote>
+<blockquote><p>Had a great experience! The food was delicious, with excellent taste and quality. The packaging was neat, hygienic, and well-maintained. The delivery was also on time. Everything was perfect, especially considering the reasonable pricing. Highly recommended!</p><footer>★★★★★<span class="dim"></span> · Nov 2026 · Praise</footer></blockquote>
+</div>
+<h2>What I'd do</h2>
+<section class="rec"><h3>1. Check the pin code before sign-up, not after</h3><p>Ask for the location on install. If Swish doesn&#x27;t deliver there, say so, add the user to a waitlist and stop the ad from targeting that area.</p><dl>
+<dt>Why</dt><dd>4.8% of all reviews are complaints from people who found out after installing that Swish doesn&#x27;t deliver to them, averaging 1.33★.</dd>
+<dt>Who controls it</dt><dd>Fully in Swish&#x27;s hands, including ad targeting.</dd>
+<dt>Trade-off</dt><dd>Fewer installs on paper, but these users were never going to order.</dd>
+<dt>How I'd measure it</dt><dd>Share of new installs from served pin codes; one-star share from unserved users.</dd>
+</dl></section>
+<section class="rec"><h3>2. Show a real ETA when kitchens are busy</h3><p>At peak times, show the expected time for this order instead of the 10-minute headline.</p><dl>
+<dt>Why</dt><dd>Late-delivery complaints are 4.3% of reviews; several mention 40–45 minutes.</dd>
+<dt>Who controls it</dt><dd>Swish controls the promise; rider supply at peak is the constraint.</dd>
+<dt>Trade-off</dt><dd>An honest 25-minute ETA may lose some peak orders.</dd>
+<dt>How I'd measure it</dt><dd>Share of orders delivered within the ETA shown; late complaints.</dd>
+</dl></section>
+<section class="rec"><h3>3. Let support refund a bad order on the spot</h3><p>Give agents a small refund limit they can use without escalating, for cold food, missing items or very late orders.</p><dl>
+<dt>Why</dt><dd>Support complaints are 5.2% of reviews and average 1.42★, even though Swish replies to nearly every review.</dd>
+<dt>Who controls it</dt><dd>Swish.</dd>
+<dt>Trade-off</dt><dd>Refund cost and some abuse; cap per user per month.</dd>
+<dt>How I'd measure it</dt><dd>Issues solved in the first contact; repeat orders after a complaint.</dd>
+</dl></section>
+<h2>What I wouldn't do</h2><dl class="how">
+<dt>Expand to new cities faster</dt><dd>Each new area needs a new kitchen, and the reviews show Swish is still struggling with speed and consistency where it already is.</dd>
+<dt>Cut prices</dt><dd>Price complaints are 3.0% of reviews against 4.0% praise. Price isn&#x27;t what&#x27;s driving the one-star reviews.</dd>
+</dl><h2>What I don't know</h2><ul>
+<li>I don&#x27;t know orders per kitchen, which is the number that decides profit.</li>
+<li>I can&#x27;t separate reviews by city.</li>
+<li>Referral and cashback complaints (1.8%) may be bigger in other periods.</li>
+</ul>
+<h2>Sources</h2><ol class="src">
+<li id="src1"><a href="https://techcrunch.com/2026/03/23/bengaluru-food-startup-swish-raises-38m-in-its-third-round-in-18-months/" rel="noopener" target="_blank">TechCrunch — Swish raises $38M</a></li>
+<li id="src2"><a href="https://entrackr.com/news/10-minute-food-delivery-startup-swish-raises-24-mn-led-by-bertelsmann-india-investments-12513814" rel="noopener" target="_blank">Entrackr — Swish raises $24M</a></li>
+<li id="src3"><a href="https://inc42.com/?p=581660" rel="noopener" target="_blank">Inc42 — Swish FY26</a></li>
+<li>Google Play reviews and ratings for Swish and the apps compared above, pulled December 2026.</li></ol>
+<p class="pdf"><a href="case-study.pdf">Download as PDF</a></p></main>
+<footer class="ft">Diya Mittal · independent analysis, not affiliated with Swish.</footer>
+<script>(function(){var k='td_swish',r=document.documentElement;try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(x){}
+document.getElementById('tg').onclick=function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d=='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(x){}}})();</script></body></html>

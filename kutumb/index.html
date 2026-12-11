@@ -1,273 +1,132 @@
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kutumb Teardown</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700&family=DM+Mono:wght@400;500&display=swap">
-<style>
-/* Dark-first scroll-story teardown; brand accent on near-black. */
-:root{
-  --bg:#0f0f0c; --panel:#191915; --panel-2:#222018; --border:#302e24;
-  --ink:#f6f4ee; --second:#bdb9ab; --muted:#857f6e;
-  --brand:#f97316; --brand-ink:#ffffff; --grid:#262419;
-  --pos:#36c98d; --neg:#fb7185;
-  --c-sub:#f97316; --c-a:#bdb6a2; --c-b:#7c766a;
-  --font-d:"Bricolage Grotesque",system-ui,sans-serif;
-  --font-b:"DM Sans",system-ui,sans-serif; --font-m:"DM Mono",ui-monospace,monospace;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
-  --bg:#f7f6f2; --panel:#ffffff; --panel-2:#faf8f3; --border:#e8e4da;
-  --ink:#16140f; --second:#534f46; --muted:#8a8475; --grid:#eef0ea;
-  --brand:#c2410c; --brand-ink:#ffffff; --c-sub:#c2410c; --c-a:#9a948a; --c-b:#c7c1b4;
-  color-scheme:light;
-}}
-:root[data-theme="light"]{
-  --bg:#f7f6f2; --panel:#ffffff; --panel-2:#faf8f3; --border:#e8e4da;
-  --ink:#16140f; --second:#534f46; --muted:#8a8475; --grid:#eef0ea;
-  --brand:#c2410c; --brand-ink:#ffffff; --c-sub:#c2410c; --c-a:#9a948a; --c-b:#c7c1b4;
-  color-scheme:light;
-}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kutumb teardown · Diya Mittal</title><meta name="description" content="Kutumb: how it makes money, what users, the company and partners each want, peers, and what 2,000 Play Store reviews say.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#fbfaf7;--fg:#1f1d1a;--mut:#6b665e;--line:#e4e0d8;--card:#f3f0ea;--ac:#c2410c;
+--s1:#c8553d;--s2:#e08e5c;--s3:#d9c27a;--s4:#8fb98b;--s5:#4f8f5f;--hi:#b3402a;--md:#a06d12;--lo:#7a756c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161513;--fg:#ebe7df;--mut:#a39d92;--line:#33302b;--card:#201e1b;--ac:#f97316;
+--s1:#d9684f;--s2:#e39a6c;--s3:#d6c27e;--s4:#93c08f;--s5:#5fa570;--hi:#ec7a62;--md:#d9a441;--lo:#9a958b}}
+:root[data-theme="dark"]{--bg:#161513;--fg:#ebe7df;--mut:#a39d92;--line:#33302b;--card:#201e1b;--ac:#f97316;
+--s1:#d9684f;--s2:#e39a6c;--s3:#d6c27e;--s4:#93c08f;--s5:#5fa570;--hi:#ec7a62;--md:#d9a441;--lo:#9a958b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
-.wrap{max-width:1060px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--font-d);text-wrap:balance;margin:0}
-.mono{font-family:var(--font-m);font-variant-numeric:tabular-nums}
-a{color:inherit}
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
-.topbar .wrap{display:flex;align-items:center;gap:14px;padding-block:10px}
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:800;font-size:1rem}
-.logo{width:30px;height:30px;border-radius:8px;background:var(--brand);color:var(--brand-ink);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:1.05rem}
-.brand .r{color:var(--brand)}
-.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav a{font-size:.8rem;color:var(--second);text-decoration:none;padding:6px 10px;border-radius:8px;white-space:nowrap}
-.nav a:hover{color:var(--ink);background:var(--panel)}
-.tgl{flex:none;background:var(--panel);border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:.78rem;cursor:pointer;font-family:var(--font-b)}
-section{padding-block:30px;scroll-margin-top:70px}
-.eyebrow{font-family:var(--font-m);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
-.sec-h{font-size:clamp(1.3rem,3.4vw,1.9rem);font-weight:800;margin:.25rem 0 .2rem}
-.sec-sub{color:var(--second);max-width:68ch;margin:0 0 16px}
-.hero{padding-top:34px}
-.hero-top{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-.hero-mark{width:74px;height:74px;border-radius:18px;background:var(--brand);color:var(--brand-ink);display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:2.1rem;box-shadow:0 8px 30px rgba(0,0,0,.28)}
-.hero h1{font-size:clamp(2rem,6vw,3.3rem);font-weight:800;letter-spacing:-.02em;line-height:1}
-.hero h1 .r{color:var(--brand)}
-.hero .tag{color:var(--second);font-size:1.02rem;margin:.5rem 0 0;max-width:62ch}
-.disc{display:inline-block;margin-top:12px;font-size:.75rem;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:4px 11px}
-.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:20px}
-@media(max-width:860px){.chips{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:520px){.chips{grid-template-columns:repeat(2,1fr)}}
-.chip{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:13px 14px;position:relative;overflow:hidden}
-.chip::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--brand)}
-.chip b{display:block;font-family:var(--font-m);font-size:1.28rem;font-weight:500;letter-spacing:-.01em}
-.chip span{font-size:.72rem;color:var(--muted);display:block;margin-top:2px;line-height:1.3}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media(max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
-.card h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
-.card p{color:var(--second);margin:.2rem 0 0;font-size:.92rem}
-.insight{background:var(--panel);border:1px solid var(--border);border-left:4px solid var(--brand);border-radius:12px;padding:14px 16px;margin:16px 0}
-.insight .k{font-family:var(--font-m);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
-.insight p{margin:.25rem 0 0;color:var(--ink);font-size:.98rem}
-.illus{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;color:var(--muted);border:1px dashed var(--border);border-radius:6px;padding:2px 8px;margin-left:8px;font-family:var(--font-m);vertical-align:middle}
-.chart{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px 16px 10px}
-.chart .ct{font-weight:700;font-size:1rem;font-family:var(--font-d)}
-.chart .cs{color:var(--muted);font-size:.8rem;margin:1px 0 10px}
-svg{display:block;width:100%;height:auto;overflow:visible}
-.tt{position:fixed;z-index:80;pointer-events:none;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:6px 9px;font-size:.78rem;color:var(--ink);box-shadow:0 6px 20px rgba(0,0,0,.3);opacity:0;transition:opacity .12s}
-.tt .v{font-family:var(--font-m)}
-.tree{display:flex;flex-direction:column;gap:12px;align-items:center}
-.tree .node{background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:10px 14px;text-align:center}
-.tree .node b{font-family:var(--font-m)}
-.tree .ops{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.tree .ops .node{border-top:3px solid var(--brand)}
-.tree .x{color:var(--muted);align-self:center;font-family:var(--font-m)}
-.idea{background:var(--panel);border:1px solid var(--border);border-left:3px solid var(--brand);border-radius:14px;padding:16px}
-.idea h3{font-size:1rem;font-weight:700}
-.idea .lab{font-family:var(--font-m);font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-top:9px}
-.idea p{color:var(--second);font-size:.88rem;margin:.1rem 0 0}
-.idea .pills{display:flex;gap:8px;margin-top:11px}
-.pill{display:inline-block;font-size:.66rem;font-family:var(--font-m);padding:2px 8px;border-radius:999px}
-.pill.imp{background:color-mix(in srgb,var(--pos) 20%,transparent);color:var(--ink)}
-.pill.eff{background:color-mix(in srgb,var(--brand) 20%,transparent);color:var(--ink)}
-table.exp{width:100%;border-collapse:collapse;font-size:.88rem}
-table.exp th,table.exp td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
-table.exp th{font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
-table.exp td b{color:var(--ink)}
-.tpill{display:inline-block;font-size:.68rem;font-family:var(--font-m);padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--brand) 20%,transparent);color:var(--ink)}
-.phase{border-left:2px solid var(--border);padding-left:16px;margin-left:6px}
-.phase li{margin-bottom:10px}
-.phase li b{font-family:var(--font-d)}
-details{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin-top:10px}
-summary{cursor:pointer;font-weight:600}
-footer{border-top:1px solid var(--border);margin-top:20px;padding:20px 0 40px;color:var(--muted);font-size:.82rem}
-.src-note{color:var(--muted);font-size:.8rem}
-ul.clean{margin:.3rem 0 0;padding-left:18px}
-ul.clean li{margin-bottom:5px;color:var(--second)}
-ul.clean li b{color:var(--ink)}
-</style>
-<div class="topbar"><div class="wrap">
-  <span class="brand"><span class="logo">K</span><span>Kutumb <span class="r">Teardown</span></span></span>
-  <nav class="nav"><a href="#product">Product</a><a href="#economics">Economics</a><a href="#growth">Growth</a><a href="#market">Market</a><a href="#voice">Voice</a><a href="#ideas">Ideas</a><a href="#analyst">Analyst lens</a><a href="#experiments">Experiments</a><a href="#moat">Moat &amp; risk</a></nav>
-  <button class="tgl" id="tgl" aria-label="Toggle theme">Light</button>
-</div></div>
-<div class="wrap">
-  <section class="hero" id="top">
-    <div class="hero-top"><div class="hero-mark">K</div><div>
-      <h1>Kutumb <span class="r">·</span> Product Teardown</h1>
-      <p class="tag">The Bengaluru company behind <b>Crafto</b> — an app for making and sharing personalised quotes, wishes and greeting posts in Indian languages, mostly on WhatsApp — and the original Kutumb community app. A rare Bharat social company that turned <b>profitable</b>. An independent product-analyst teardown.</p></div></div>
-    <span class="disc">Independent analysis · not affiliated with Kutumb · company facts real &amp; sourced · as of Nov 2026</span>
-    <a href="case-study.pdf" download style="display:inline-block;margin-top:12px;margin-left:8px;font-family:var(--font-m);font-size:.78rem;font-weight:600;color:var(--brand-ink);background:var(--brand);border-radius:999px;padding:6px 15px;text-decoration:none">↓ Download the 1-page case study (PDF)</a>
-    <div class="chips"><div class="chip"><b>₹128.6 Cr</b><span>FY25 operating revenue</span></div><div class="chip"><b>+173%</b><span>Revenue growth YoY</span></div><div class="chip"><b>₹12 Cr</b><span>FY25 net profit</span></div><div class="chip"><b>~$30M</b><span>Total raised · est.</span></div><div class="chip"><b>Tiger · Peak XV</b><span>Key investors</span></div><div class="chip"><b>Indicorn</b><span>Profitable, ₹100 Cr+ revenue</span></div></div>
-    <div class="insight" style="margin-top:22px"><div class="k">The one-line thesis</div><p>Kutumb found what most Bharat social apps never did: <b>something people pay for</b>. Crafto turns the daily “good morning” WhatsApp status into a personalised poster with your photo and name, and subscription revenue took the company from ₹47 Cr to ₹129 Cr in a year. The hard question now is <b>durability</b> — whether paid users renew once the novelty fades.</p></div>
-  </section>
-
-  <section id="product"><div class="eyebrow">01 · The product</div>
-    <h2 class="sec-h">Your face on the good-morning post</h2><p class="sec-sub">Crafto gives users daily, festival and devotional templates in their language, adds their photo and name, and makes them one tap to share to WhatsApp status and groups.</p>
-    <div class="grid3"><div class="card"><h3>Who</h3><p>Regional-language users who share greetings daily, plus shop owners, local leaders and creators who want branded posts.</p></div><div class="card"><h3>How it earns</h3><p>Subscriptions on Crafto — premium templates and personalisation. Subscription revenue drove the FY25 jump.</p></div><div class="card"><h3>Why it wins</h3><p>It rides a habit that already exists (WhatsApp status) and adds identity — your name on the post — which is what people pay for.</p></div></div></section>
-
-  <section id="economics"><div class="eyebrow">02 · Business &amp; unit economics</div>
-    <h2 class="sec-h">Subscriptions now, margin still thin</h2><p class="sec-sub">Revenue was ₹128.6 Cr against ₹135.8 Cr of expenses in FY25. Kutumb spent about ₹1.06 for every ₹1 of operating revenue, so the reported profit relied on other income.</p>
-    <div class="grid2"><div class="chart"><div class="ct">Illustrative contribution per unit<span class="illus">illustrative</span></div><div class="cs">Indexed shape, not Kutumb’s P&amp;L</div><div id="c-waterfall"></div></div>
-      <div style="display:flex;flex-direction:column;gap:16px"><div class="card"><h3>Marketing is the big lever</h3><p>Subscription apps in Bharat buy users with performance ads; payback depends on renewals, not first payments.</p></div><div class="card"><h3>Renewal is the real revenue</h3><p>A user who pays once and cancels barely covers acquisition. Month-2 and month-3 renewal is the number to watch.</p></div></div></div>
-    <div class="insight"><div class="k">Analyst read</div><p>The north star is <b>renewing subscribers</b>, not installs or even first payments. Profitability came from fast top-line growth; staying profitable needs renewals to hold up as the user base matures.</p></div></section>
-
-  <section id="growth"><div class="eyebrow">03 · Growth</div>
-    <h2 class="sec-h">One habit, monetised</h2><p class="sec-sub">Revenue grew 2.7× in FY25, mainly from Crafto subscriptions. Kutumb started as a community app and found its money in a daily-use creation tool.</p>
-    <div class="grid2"><div class="chart"><div class="ct">Operating revenue (₹ Cr)</div><div class="cs">Reported · RoC filings via Entrackr</div><div id="c-rev"></div></div>
-      <div class="chart"><div class="ct">Where I'd expect churn risk<span class="illus">illustrative</span></div><div class="cs">A hypothesis to test against real reviews</div><div id="c-mix"></div></div></div></section>
-
-  <section id="market"><div class="eyebrow">04 · Market</div>
-    <h2 class="sec-h">Competing with free</h2><p class="sec-sub">Crafto's real competitors are free: generic poster-maker apps, Canva-style editors and simply forwarding someone else's image. It wins on <b>regional templates and personalisation speed</b>.</p>
-    <div class="grid2"><div class="card"><h3>Peers</h3><p>ShareChat/Moj (attention), free poster makers, Canva (editing), WhatsApp forwards (zero effort).</p></div><div class="card"><h3>Edge</h3><p>A daily, festival-aware template library in many languages, and one-tap personalised posts.</p></div></div>
-    <div class="insight"><div class="k">So what</div><p>The moat is the habit plus the regional library. AI image generation could make templates cheap for everyone, so speed and cultural relevance must stay ahead.</p></div></section>
-
-  <section id="voice"><div class="eyebrow">Voice of customer</div>
-    <h2 class="sec-h">Play Store review analysis — coming next</h2>
-    <div class="card"><p style="margin:0">The other teardowns in this portfolio include a real sample of public Google Play reviews, tagged by theme and severity. This one doesn't have that sample yet. Until it's added, the friction chart above and the ideas below are <b>hypotheses</b> drawn from the business model and public reporting, not from user reviews.</p></div></section>
-
-  <section id="ideas">
-    <div class="eyebrow">Product ideas · hypotheses</div>
-    <h2 class="sec-h">What I’d test first</h2>
-    <p class="sec-sub">Each idea targets a lever in the metric tree below, with a rough impact/effort call. These are opinion, clearly labelled.</p>
-    <div class="grid2"><div class="idea"><h3><span class="mono" style="color:var(--brand)">1. </span>Festival-aware paywall timing</h3><span class="lab">The idea</span><p>Show the upgrade offer just before big festivals, when sharing intent peaks.</p><span class="lab">Expected impact</span><p>Higher conversion at lower discount.</p><div class="pills"><span class="pill imp">Impact: High</span><span class="pill eff">Effort: Low</span></div></div><div class="idea"><h3><span class="mono" style="color:var(--brand)">2. </span>Annual plan with a festival bundle</h3><span class="lab">The idea</span><p>Price an annual plan around the festival calendar.</p><span class="lab">Expected impact</span><p>Locks in renewals; lifts LTV.</p><div class="pills"><span class="pill imp">Impact: High</span><span class="pill eff">Effort: Med</span></div></div><div class="idea"><h3><span class="mono" style="color:var(--brand)">3. </span>Business poster tier</h3><span class="lab">The idea</span><p>A tier for shops and local leaders: logo, offers, contact details.</p><span class="lab">Expected impact</span><p>Higher ARPU segment with clear willingness to pay.</p><div class="pills"><span class="pill imp">Impact: Med</span><span class="pill eff">Effort: Med</span></div></div><div class="idea"><h3><span class="mono" style="color:var(--brand)">4. </span>Transparent renewal & easy cancel</h3><span class="lab">The idea</span><p>Remind users before auto-renew and offer pause instead of cancel.</p><span class="lab">Expected impact</span><p>Fewer refund disputes and 1★ reviews; trust protects LTV.</p><div class="pills"><span class="pill imp">Impact: Med</span><span class="pill eff">Effort: Low</span></div></div></div>
-  </section>
-
-  <section id="analyst"><div class="eyebrow">05 · The product-analyst lens</div>
-    <h2 class="sec-h">How I’d run analytics here</h2>
-    <p class="sec-sub">The company facts above are real. The rest is how I’d <b>instrument and grow</b> the product. Funnel and cohort figures are <b>illustrative frameworks</b>, clearly marked.</p>
-    <div class="card"><h3>North-star metric tree</h3><p>One number the org can move, decomposed into the levers a team owns.</p>
-      <div class="tree" style="margin-top:14px"><div class="node" style="border-top:3px solid var(--brand)"><b>Net subscription revenue</b><br><span class="src-note">north star</span></div>
-        <div class="x">=</div><div class="ops"><div class="node"><b>Active creators</b><br><span class="src-note">installs × first post</span></div><div class="x">×</div><div class="node"><b>Paid conversion</b><br><span class="src-note">paywall × offer</span></div><div class="x">×</div><div class="node"><b>Renewal × ARPU</b><br><span class="src-note">value × trust</span></div></div></div>
-      <p style="margin-top:12px">The leg that decides profitability is <b>renewal</b>. Conversion can be bought with discounts; renewal can't.</p></div>
-    <div class="grid2" style="margin-top:16px"><div class="chart"><div class="ct">Funnel<span class="illus">illustrative</span></div><div class="cs">Install → first post → share → paywall → paid → renewed</div><div id="c-funnel"></div></div>
-      <div class="chart"><div class="ct">Cohort retention (monthly)<span class="illus">illustrative</span></div><div class="cs">% of paying subscribers still paying, by month</div><div id="c-cohort"></div></div></div>
-    <div class="insight"><div class="k">What good looks like</div><p>Instrument <b>renewal by plan and by acquisition channel</b> first. A channel that brings payers who never renew looks good on conversion and loses money.</p></div></section>
-
-  <section id="experiments"><div class="eyebrow">06 · Experiment backlog</div>
-    <h2 class="sec-h">The first A/B tests I’d ship</h2>
-    <p class="sec-sub">Each tied to a lever in the tree, with a primary metric and a guardrail so we don’t win one number by breaking another.</p>
-    <div class="card" style="padding:4px 4px;overflow-x:auto"><table class="exp"><thead><tr><th>Hypothesis</th><th>Lever</th><th>Primary metric</th><th>Guardrail</th></tr></thead><tbody><tr><td><b>Festival paywall timing</b></td><td><span class="tpill">conversion</span></td><td>Paid conversion</td><td>Refund rate</td></tr><tr><td><b>Annual festival bundle</b></td><td><span class="tpill">renewal</span></td><td>12-month LTV</td><td>Month-1 conversion</td></tr><tr><td><b>Business tier</b></td><td><span class="tpill">ARPU</span></td><td>ARPU</td><td>Consumer-plan cannibalisation</td></tr><tr><td><b>Pre-renewal reminder + pause</b></td><td><span class="tpill">trust</span></td><td>Month-3 retention</td><td>Short-term revenue</td></tr></tbody></table></div>
-    <h3 style="font-family:var(--font-d);margin:22px 0 10px;font-size:1.1rem">First 30 · 60 · 90 days as your analyst</h3>
-    <ul class="phase clean"><li><b>Days 0–30 —</b> a subscription dashboard: conversion, renewal by plan, refunds, and LTV by acquisition channel.</li><li><b>Days 30–60 —</b> run the festival-timing and pre-renewal reminder tests; read renewal on the affected cohorts.</li><li><b>Days 60–90 —</b> build an LTV:CAC model by channel and language so marketing scales only where renewals hold.</li></ul></section>
-
-  <section id="moat"><div class="eyebrow">07 · Moat &amp; risk</div>
-    <h2 class="sec-h">What protects it, what threatens it</h2>
-    <div class="grid2"><div class="card"><h3>The moat</h3><ul class="clean"><li><b>Daily habit</b> — greetings and status sharing every day.</li><li><b>Regional library</b> — templates across languages and festivals.</li><li><b>Profitable</b> — not dependent on the next round.</li></ul></div>
-      <div class="card"><h3>The risks</h3><ul class="clean"><li><b>Renewal decay</b> — novelty-driven subscriptions can churn fast.</li><li><b>AI commoditisation</b> — anyone can generate a greeting image.</li><li><b>Platform dependence</b> — WhatsApp and Play Store set the rules and fees.</li><li><b>Thin operating margin</b> — ₹1.06 spent per ₹1 earned.</li></ul></div></div>
-    <p class="src-note" style="margin-top:8px"><b>Note:</b> Unit-economics, friction, funnel and cohort charts are clearly-labelled illustrative frameworks, not reported Kutumb figures. Company facts are real and sourced.</p>
-    <details><summary>Sources &amp; method</summary><p class="src-note" style="margin-top:8px">FY25 operating revenue ₹128.6 Cr (FY24 ₹47.2 Cr), net profit ₹12 Cr (FY24 loss ₹3 Cr), expenses ₹135.8 Cr, growth driven by Crafto subscriptions (Entrackr, RoC filings); $26M Series A led by Tiger Global (2021); total raised ~$30M (CB Insights est.). Figures as of Nov 2026.</p><p class="src-note"><a href="https://entrackr.com/fintrackr/peak-xv-funded-kutumb-turns-profitable-enters-indicorn-club-11112881" target="_blank" rel="noopener">Entrackr — Kutumb turns profitable, enters Indicorn club</a> · <a href="https://yourstory.com/2021/06/funding-alert-kutumb-26m-series-a-tiger-global" target="_blank" rel="noopener">YourStory — Kutumb $26M Series A (Tiger Global)</a> · <a href="https://kutumb.app/products" target="_blank" rel="noopener">Kutumb — products</a></p></details></section>
-
-  <footer>Independent product-analyst teardown by Diya Mittal (ex-Pocket FM, Scout). Company facts are real and sourced; funnel, cohort and unit-economics charts are clearly-labelled illustrative frameworks. Kutumb and its marks belong to their owners.</footer>
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+header{max-width:760px;margin:0 auto;padding:18px 16px 0;display:flex;justify-content:space-between;align-items:center}
+.back{color:var(--mut);text-decoration:none;font-size:14px}
+#tg{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:2px 9px;cursor:pointer;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.kick{color:var(--mut);font-size:14px;margin:28px 0 0}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;margin:4px 0 18px;color:var(--ac)}
+h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:26px;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--ac)}
+.note{color:var(--mut);font-size:14px}
+dl.how dt{font-weight:600;margin-top:12px}dl.how dd{margin:2px 0 0}
+.tw{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--mut);font-weight:500;font-size:13px}
+.val{font-weight:600}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.sides{min-width:620px}table.sides tbody th{font-weight:600;width:20%}
+table.themes{min-width:600px}
+tr.me td{font-weight:600}
+.ref{font-size:12px;text-decoration:none}
+.f{font-size:12px;font-weight:600;white-space:nowrap}.f.hi{color:var(--hi)}.f.md{color:var(--md)}.f.lo{color:var(--lo)}
+.g{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-weight:400}
+figure{margin:16px 0 18px}figure svg{width:100%;height:auto;display:block}
+figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+svg .lab{fill:var(--fg);font:16px Inter,sans-serif}svg .lab.sm{font-size:14px;fill:var(--mut)}
+svg .in{fill:#fff;font:600 15px Inter,sans-serif}
+svg .grid{stroke:var(--line)}svg .bar{fill:var(--ac)}svg .bar.imp{fill:var(--ac);opacity:.45}
+.quotes{display:grid;gap:12px}
+blockquote{margin:0;padding:12px 14px;background:var(--card);border-radius:8px;font-size:15px}
+blockquote p{margin:0 0 6px}blockquote footer{font-size:12px;color:var(--mut)}blockquote .dim{opacity:.3}
+.rec{margin:18px 0 6px}.rec h3{margin-bottom:4px}
+.rec dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;font-size:15px;margin:6px 0}
+.rec dt{color:var(--mut)}.rec dd{margin:0}
+@media (max-width:560px){h1{font-size:36px}table.sides{min-width:0}table.sides thead{display:none}table.sides,table.sides tbody,table.sides tr,table.sides th,table.sides td{display:block;width:auto}table.sides tbody th{width:auto;border:0;padding:14px 0 2px;font-size:16px}table.sides td{border:0;padding:2px 0 6px}table.sides tr{border-bottom:1px solid var(--line);padding-bottom:8px}table.sides td::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px}.rec dl{grid-template-columns:1fr}.rec dd{margin-bottom:6px}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+ol.src{font-size:14px}
+.pdf{margin-top:30px}
+.ft{max-width:760px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+</style></head><body>
+<header><a class="back" href="../">← Diya Mittal</a><button id="tg" aria-label="Switch theme">◐</button></header>
+<main><p class="kick">Teardown · Crafto</p><h1>Kutumb</h1>
+<p>Kutumb makes most of its money from Crafto, an app for making greeting, quote and festival posts in Indian languages with your photo and name, mostly shared on WhatsApp. Kutumb reported ₹128.6 Cr of revenue in FY25 (up 173%) and a ₹12 Cr profit, mainly from Crafto subscriptions.</p>
+<p>Crafto has 1.18 million ratings at 4.71★. I analysed Crafto&#x27;s reviews, since that&#x27;s where the revenue is.</p>
+<h2>How the money works</h2><dl class="how">
+<dt>Subscription</dt><dd>A cheap trial (reviews mention ₹1–2) turns into a recurring UPI Autopay mandate (reviews mention ₹199). That conversion is the business.</dd>
+<dt>Payment rules</dt><dd>For recurring payments, the user approves a mandate once and the bank must send a notice before each debit under RBI&#x27;s e-mandate rules. Google Play also has its own subscription policies.</dd>
+<dt>Margin</dt><dd>Expenses were ₹135.8 Cr against ₹128.6 Cr of operating revenue in FY25, so the reported profit leaned on other income.</dd>
+</dl>
+<h2>Who wants what</h2><p class="note">Three sides have to work for this business: the people using it, the company, and the partners it depends on.</p>
+<div class="tw"><table class="sides"><thead><tr><th></th><th>Wants</th><th>Controls</th><th>Where it gets tense</th></tr></thead><tbody>
+<tr><th>Users</th><td data-l="Wants">Fresh daily posts in their language at a fair price.</td><td data-l="Controls">Whether to approve the autopay, and whether to cancel.</td><td data-l="Where it gets tense">A ₹2 trial that becomes ₹199 feels like a trick if they missed it.</td></tr>
+<tr><th>Kutumb</th><td data-l="Wants">Trials that turn into renewing subscribers.</td><td data-l="Controls">Pricing, the trial design, the app.</td><td data-l="Where it gets tense">A clearer trial lowers conversion; an unclear one raises refunds and complaints.</td></tr>
+<tr><th>Partners: banks/NPCI, Google Play, WhatsApp</th><td data-l="Wants">Compliant payments; WhatsApp is where posts get shared.</td><td data-l="Controls">Mandate rules, store policies.</td><td data-l="Where it gets tense">Payment and store rules can change the trial design for Kutumb.</td></tr>
+</tbody></table></div>
+<h2>Numbers I could find</h2><div class="tw"><table><thead><tr><th>What</th><th class="val">Figure</th><th>Note</th></tr></thead><tbody>
+<tr><td>FY25 revenue</td><td class="val">₹128.6 Cr</td><td>+173% YoY <a href="#src1" class="ref">[1]</a></td></tr>
+<tr><td>FY25 net profit</td><td class="val">₹12 Cr</td><td>FY24 loss ₹3 Cr <a href="#src1" class="ref">[1]</a></td></tr>
+<tr><td>Series A, 2021</td><td class="val">$26M</td><td>led by Tiger Global <a href="#src2" class="ref">[2]</a></td></tr>
+</tbody></table></div>
+<h2>Compared with similar apps</h2><p class="note">Google Play, December 2026. "1★ share" is out of all star ratings, not just written reviews.</p>
+<div class="tw"><table><thead><tr><th>App</th><th class="num">Rating</th><th class="num">Ratings</th><th class="num">1★ share</th><th>Installs</th></tr></thead><tbody>
+<tr class=me><td>Kutumb (this one)</td><td class="num">4.71</td><td class="num">1.18M</td><td class="num">4.5%</td><td>100,000,000+</td></tr>
+<tr><td>Kutumb App</td><td class="num">4.50</td><td class="num">295.4k</td><td class="num">7.7%</td><td>50,000,000+</td></tr>
+<tr><td>ShareChat Status, Video &amp; Live</td><td class="num">4.23</td><td class="num">4.00M</td><td class="num">10.7%</td><td>500,000,000+</td></tr>
+<tr><td>Canva</td><td class="num">4.54</td><td class="num">28.10M</td><td class="num">3.4%</td><td>500,000,000+</td></tr>
+</tbody></table></div>
+<h2>What the reviews say</h2>
+<p class="note">2,000 written reviews from Google Play, 17 Oct 2026 to 10 Dec 2026, newest first, all star ratings included. Every share below is out of all 2,000 reviews, not just the bad ones.</p>
+<figure><svg viewBox="0 0 640 130" role="img" aria-label="Star mix"><text x="0" y="22.0" class="lab">All 1.18M ratings</text><rect x="190.0" y="0" width="20.4" height="34" fill="var(--s1)"><title>1★ 4.5%</title></rect><rect x="210.4" y="0" width="5.9" height="34" fill="var(--s2)"><title>2★ 1.3%</title></rect><rect x="216.3" y="0" width="8.0" height="34" fill="var(--s3)"><title>3★ 1.8%</title></rect><rect x="224.3" y="0" width="17.4" height="34" fill="var(--s4)"><title>4★ 3.9%</title></rect><rect x="241.7" y="0" width="398.3" height="34" fill="var(--s5)"><title>5★ 88.5%</title></rect><text x="440.8" y="22.0" class="in" text-anchor="middle">89%</text><text x="0" y="70.0" class="lab">2,000 written reviews</text><rect x="190.0" y="48" width="35.1" height="34" fill="var(--s1)"><title>1★ 7.8%</title></rect><text x="207.6" y="70.0" class="in" text-anchor="middle">8%</text><rect x="225.1" y="48" width="2.7" height="34" fill="var(--s2)"><title>2★ 0.6%</title></rect><rect x="227.8" y="48" width="5.2" height="34" fill="var(--s3)"><title>3★ 1.1%</title></rect><rect x="233.0" y="48" width="18.4" height="34" fill="var(--s4)"><title>4★ 4.1%</title></rect><rect x="251.4" y="48" width="388.6" height="34" fill="var(--s5)"><title>5★ 86.3%</title></rect><text x="445.7" y="70.0" class="in" text-anchor="middle">86%</text><rect x="190" y="106" width="14" height="14" fill="var(--s1)"/><text x="205" y="118" class="lab sm">1★</text><rect x="270" y="106" width="14" height="14" fill="var(--s2)"/><text x="285" y="118" class="lab sm">2★</text><rect x="350" y="106" width="14" height="14" fill="var(--s3)"/><text x="365" y="118" class="lab sm">3★</text><rect x="430" y="106" width="14" height="14" fill="var(--s4)"/><text x="445" y="118" class="lab sm">4★</text><rect x="510" y="106" width="14" height="14" fill="var(--s5)"/><text x="525" y="118" class="lab sm">5★</text></svg><figcaption>People who write a review are angrier than people who only tap a star, so the written sample always looks worse. I read it for what people complain about, not for how many are unhappy.</figcaption></figure>
+<p>Crafto&#x27;s reviews are overwhelmingly positive and very short: 88.5% of all ratings are five stars, and 79% of written reviews are three words or fewer.</p>
+<p>There&#x27;s one consistent complaint: money taken by autopay after a ₹1–2 trial. It&#x27;s 1.1% of reviews, so by my threshold it&#x27;s a watch item, not a crisis. I still list it first because these reviews are mostly one-star and the issue touches the revenue model and payment rules.</p>
+<div class="tw"><table class="themes"><thead><tr><th>Topic</th><th class="num">Mentioned</th><th class="num">Complaints</th><th class="num">Praise</th><th class="num">Avg ★</th><th>My read</th></tr></thead><tbody>
+<tr><td>Subscription &amp; payments</td><td class="num">3.1%</td><td class="num">2.0%</td><td class="num">1.1%</td><td class="num">2.40</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>Autopay after trial <span class="g">group</span></td><td class="num">1.4%</td><td class="num">1.1%</td><td class="num">0.3%</td><td class="num">1.89</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>Refunds</td><td class="num">0.4%</td><td class="num">0.4%</td><td class="num">0.0%</td><td class="num">1.00</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>Templates &amp; quotes</td><td class="num">1.9%</td><td class="num">0.3%</td><td class="num">1.6%</td><td class="num">4.31</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>Language</td><td class="num">0.5%</td><td class="num">0.1%</td><td class="num">0.3%</td><td class="num">3.70</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>Customer support</td><td class="num">0.2%</td><td class="num">0.1%</td><td class="num">0.1%</td><td class="num">2.00</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>App bugs / crashes / login</td><td class="num">0.1%</td><td class="num">0.1%</td><td class="num">0.0%</td><td class="num">1.67</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>Festivals &amp; greetings</td><td class="num">0.7%</td><td class="num">0.1%</td><td class="num">0.7%</td><td class="num">4.71</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>Business / political posts</td><td class="num">0.2%</td><td class="num">0.1%</td><td class="num">0.2%</td><td class="num">4.00</td><td><span class="f lo">Too small to call</span></td></tr>
+<tr><td>Ease of use</td><td class="num">0.3%</td><td class="num">0.0%</td><td class="num">0.3%</td><td class="num">4.83</td><td><span class="f lo">Too small to call</span></td></tr>
+</tbody></table></div>
+<p class="note">Complaints = 1–2★ reviews that mention the topic; praise = 4–5★. My cut-offs: complaints in 3% or more of all reviews is a real issue, 1–3% is worth watching, under 1% is too small to call. "Group" rows combine topics and overlap with others. Reviews can mention more than one topic.</p>
+<p class="note">Kutumb replied to 99% of these reviews (99% of the 1–2★ ones). 79% of the reviews are three words or fewer.</p>
+<h3>In their words</h3><div class="quotes">
+<blockquote><p>without autopay option how you have taken money from my account. Four times failed &amp; 6th time night 10.44 pm took money rs 199/-</p><footer>★<span class="dim">★★★★</span> · Oct 2026 · Autopay</footer></blockquote>
+<blockquote><p>do not download it takes money by autopay and you lose your money this has happened to me</p><footer>★<span class="dim">★★★★</span> · Nov 2026 · Autopay</footer></blockquote>
+<blockquote><p>very good and useful app I like it, but trail basis it will be free for first time, then it will be charged. how reaction arises, but it&#x27;s my pleasure to approve as trial opening for every new customer.</p><footer>★★★★★<span class="dim"></span> · Nov 2026 · Praise</footer></blockquote>
+<blockquote><p>nice very nice 👌 app. down load every one to use good quotation in real life , real attitudes.</p><footer>★★★★★<span class="dim"></span> · Nov 2026 · Praise</footer></blockquote>
 </div>
-
-<div class="tt" id="tt"></div>
-<script>
-"use strict";
-var CFG={"wf": [{"l": "Subscription / payer", "v": 100, "t": "tot"}, {"l": "− Store & payment fees", "v": -15, "t": "neg"}, {"l": "− Templates & ops", "v": -18, "t": "neg"}, {"l": "− Marketing", "v": -55, "t": "neg"}, {"l": "Contribution", "v": 12, "t": "end"}], "rev": [{"l": "FY24", "v": 47.2}, {"l": "FY25", "v": 128.6}], "rev_growth": "+173% YoY", "rev_unit": "", "mix": [{"l": "Renewal fatigue", "v": 35, "c": "--c-sub"}, {"l": "Template sameness", "v": 25, "c": "--c-a"}, {"l": "Billing / auto-renew surprise", "v": 25, "c": "--c-b"}, {"l": "App performance", "v": 15, "c": "--muted"}], "rating": [], "funnel": [{"l": "Installed", "v": 100}, {"l": "Made first post", "v": 62}, {"l": "Shared to WhatsApp", "v": 48}, {"l": "Saw paywall", "v": 30}, {"l": "Paid", "v": 6}, {"l": "Renewed month 2", "v": 3.5}], "cohort": [100, 58, 46, 40, 37, 35]};
-var SVGNS="http://www.w3.org/2000/svg";
-function el(n,a){var e=document.createElementNS(SVGNS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
-function cvar(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
-var tt=document.getElementById("tt");
-function bind(node,html){node.addEventListener("mousemove",function(e){tt.innerHTML=html;tt.style.opacity="1";tt.style.left=(e.clientX+12)+"px";tt.style.top=(e.clientY+12)+"px";});node.addEventListener("mouseleave",function(){tt.style.opacity="0";});}
-function rupee(n){return "₹"+n.toLocaleString("en-IN");}
-
-function waterfall(id,steps){var box=document.getElementById(id);if(!box)return;var W=440,H=240,pad=26,base=H-42,top=18;
-  var max=Math.max.apply(null,steps.map(function(s){return Math.abs(s.v);})),scale=(base-top)/max,n=steps.length,slot=(W-pad*2)/n,bw=slot-16,run=0;
-  var svg=el("svg",{viewBox:"0 0 "+W+" "+H}),g=cvar("--grid"),ink=cvar("--second"),br=cvar("--brand"),neg=cvar("--neg"),pos=cvar("--pos");
-  svg.appendChild(el("line",{x1:pad,y1:base,x2:W-pad,y2:base,stroke:g,"stroke-width":1}));
-  steps.forEach(function(s,i){var x=pad+i*slot+8,hiVal,loVal,col;
-    if(s.t==="neg"){hiVal=run;loVal=run+s.v;run=loVal;col=neg;}
-    else{hiVal=Math.max(s.v,0);loVal=Math.min(s.v,0);run=s.v;col=(s.t==="end")?(s.v<0?neg:pos):br;}
-    var yTop=base-Math.max(hiVal,0)*scale,h=Math.max((Math.max(hiVal,loVal)-Math.min(hiVal,loVal))*scale,2);
-    if(s.t==="end"&&s.v<0){yTop=base;h=Math.max(Math.abs(s.v)*scale,2);}
-    var r=el("rect",{x:x,y:yTop,width:bw,height:h,rx:4,fill:col,opacity:(s.t==="neg")?0.9:(s.t==="sub"?0.55:1)});svg.appendChild(r);
-    bind(r,"<b>"+s.l+"</b><br><span class='v'>"+(s.v<0?"−":"")+rupee(Math.abs(s.v))+"</span>");
-    var tx=el("text",{x:x+bw/2,y:yTop-6,"text-anchor":"middle","font-size":10,fill:cvar("--ink"),"font-family":cvar("--font-m")});tx.textContent=(s.v<0?"−":"")+rupee(Math.abs(s.v));svg.appendChild(tx);
-    var lb=el("text",{x:x+bw/2,y:base+15,"text-anchor":"middle","font-size":8,fill:ink});lb.textContent=s.l.length>14?s.l.slice(0,13)+"…":s.l;svg.appendChild(lb);});
-  box.innerHTML="";box.appendChild(svg);}
-
-function barsN(id,data,growth,unit){var box=document.getElementById(id);if(!box)return;var W=440,H=220,L=20,R=14,T=24,B=34,u=unit||"₹";
-  var max=Math.max.apply(null,data.map(function(d){return d.v;}))*1.25,iw=W-L-R,ih=H-T-B,br=cvar("--brand"),mut=cvar("--muted"),svg=el("svg",{viewBox:"0 0 "+W+" "+H});
-  var n=data.length,bw=Math.min(56,(iw/n)-18),gap=(iw-bw*n)/(n+1);
-  data.forEach(function(d,i){var x=L+gap+i*(bw+gap),h=ih*d.v/max,y=T+ih-h;var r=el("rect",{x:x,y:y,width:bw,height:h,rx:5,fill:br,opacity:0.5+0.5*i/(n-1)});svg.appendChild(r);
-    bind(r,"<b>"+d.l+"</b><br><span class='v'>"+(unit==="$M"?"$"+d.v.toLocaleString()+"M":unit==="%"?d.v+"%":u+d.v.toLocaleString("en-IN")+(unit==="k"?"k":" Cr"))+"</span>");
-    var tx=el("text",{x:x+bw/2,y:y-7,"text-anchor":"middle","font-size":10.5,fill:cvar("--ink"),"font-family":cvar("--font-m")});tx.textContent=(unit==="k"?d.v+"k":unit==="$M"?"$"+d.v+"M":unit==="%"?d.v+"%":"₹"+d.v);svg.appendChild(tx);
-    var lb=el("text",{x:x+bw/2,y:H-12,"text-anchor":"middle","font-size":10,fill:mut});lb.textContent=d.l;svg.appendChild(lb);});
-  if(growth){var ar=el("text",{x:W-R,y:T-8,"text-anchor":"end","font-size":11,fill:cvar("--pos"),"font-family":cvar("--font-m")});ar.textContent=growth;svg.appendChild(ar);}
-  box.innerHTML="";box.appendChild(svg);}
-
-function donut(id,data){var box=document.getElementById(id);if(!box)return;var W=440,H=230,cx=150,cy=H/2,rO=82,rI=50;
-  var total=data.reduce(function(a,d){return a+d.v;},0),ang=-Math.PI/2,svg=el("svg",{viewBox:"0 0 "+W+" "+H});
-  data.forEach(function(d){var cc=cvar(d.c),a2=ang+d.v/total*Math.PI*2,large=(a2-ang)>Math.PI?1:0;
-    var x1=cx+rO*Math.cos(ang),y1=cy+rO*Math.sin(ang),x2=cx+rO*Math.cos(a2),y2=cy+rO*Math.sin(a2);
-    var xi1=cx+rI*Math.cos(a2),yi1=cy+rI*Math.sin(a2),xi2=cx+rI*Math.cos(ang),yi2=cy+rI*Math.sin(ang);
-    var p=el("path",{d:"M"+x1+","+y1+" A"+rO+","+rO+" 0 "+large+" 1 "+x2+","+y2+" L"+xi1+","+yi1+" A"+rI+","+rI+" 0 "+large+" 0 "+xi2+","+yi2+" Z",fill:cc,stroke:cvar("--panel"),"stroke-width":2});
-    svg.appendChild(p);bind(p,"<b>"+d.l+"</b><br><span class='v'>"+d.v+"%</span>");ang=a2;});
-  data.forEach(function(d,i){var ly=cy-24+i*26;svg.appendChild(el("rect",{x:270,y:ly,width:13,height:13,rx:3,fill:cvar(d.c)}));
-    var t=el("text",{x:290,y:ly+11,"font-size":12,fill:cvar("--ink")});t.textContent=d.l+"  ·  "+d.v+"%";t.setAttribute("font-family",cvar("--font-b"));svg.appendChild(t);});
-  box.innerHTML="";box.appendChild(svg);}
-
-function hbar(id,data){var box=document.getElementById(id);if(!box)return;var W=440,rh=46,H=data.length*rh+6,lo=3.2,hi=5.0;
-  var svg=el("svg",{viewBox:"0 0 "+W+" "+H}),mut=cvar("--muted");
-  data.forEach(function(d,i){var y=i*rh+8,w=(W-190)*(d.v-lo)/(hi-lo);var r=el("rect",{x:160,y:y,width:Math.max(w,3),height:26,rx:6,fill:cvar(d.c||"--c-sub")});svg.appendChild(r);
-    bind(r,"<b>"+d.l+"</b><br><span class='v'>"+d.v.toFixed(2)+"★ · "+d.n+"</span>");
-    var lb=el("text",{x:152,y:y+17,"text-anchor":"end","font-size":11.5,fill:cvar("--ink")});lb.textContent=d.l;svg.appendChild(lb);
-    var vl=el("text",{x:160+Math.max(w,3)+8,y:y+17,"font-size":11,fill:mut,"font-family":cvar("--font-m")});vl.textContent=d.v.toFixed(2)+"★";svg.appendChild(vl);});
-  box.innerHTML="";box.appendChild(svg);}
-
-function funnel(id,steps){var box=document.getElementById(id);if(!box)return;var W=440,H=steps.length*38+10,max=steps[0].v,br=cvar("--brand"),mut=cvar("--muted"),svg=el("svg",{viewBox:"0 0 "+W+" "+H});
-  steps.forEach(function(s,i){var y=i*38+6,w=(W-200)*s.v/max;var r=el("rect",{x:200,y:y,width:Math.max(w,3),height:26,rx:5,fill:br,opacity:1-i*0.13});svg.appendChild(r);
-    bind(r,"<b>"+s.l+"</b><br><span class='v'>"+s.v+"% of top</span>");
-    var lb=el("text",{x:192,y:y+17,"text-anchor":"end","font-size":10.5,fill:cvar("--ink")});lb.textContent=s.l;svg.appendChild(lb);
-    var vl=el("text",{x:200+Math.max(w,3)+6,y:y+17,"font-size":10.5,fill:mut,"font-family":cvar("--font-m")});vl.textContent=s.v+"%";svg.appendChild(vl);});
-  box.innerHTML="";box.appendChild(svg);}
-
-function cohort(id,base){var box=document.getElementById(id);if(!box)return;var cohorts=["Jun","Jul","Aug","Sep","Oct"],months=base,W=440,cell=34,x0=46,y0=22,gapc=6;
-  var H=y0+cohorts.length*(cell+gapc)+16,svg=el("svg",{viewBox:"0 0 "+W+" "+H}),br=cvar("--brand"),mut=cvar("--muted");
-  for(var m=0;m<months.length;m++){var ht=el("text",{x:x0+m*(cell+gapc)+cell/2,y:y0-6,"text-anchor":"middle","font-size":9,fill:mut,"font-family":cvar("--font-m")});ht.textContent="M"+m;svg.appendChild(ht);}
-  cohorts.forEach(function(ch,r){var rt=el("text",{x:x0-8,y:y0+r*(cell+gapc)+cell/2+4,"text-anchor":"end","font-size":9.5,fill:mut});rt.textContent=ch;svg.appendChild(rt);
-    for(var m=0;m<months.length;m++){var v=Math.max(0,months[m]-r*2+(r?Math.round(Math.sin(r+m)*2):0)),op=0.14+0.86*(v/100),x=x0+m*(cell+gapc),y=y0+r*(cell+gapc);
-      var rc=el("rect",{x:x,y:y,width:cell,height:cell,rx:5,fill:br,opacity:op});svg.appendChild(rc);bind(rc,"<b>"+ch+" · M"+m+"</b><br><span class='v'>"+v+"% retained</span>");
-      var vt=el("text",{x:x+cell/2,y:y+cell/2+3.5,"text-anchor":"middle","font-size":9,fill:(op>0.55?cvar("--brand-ink"):cvar("--ink")),"font-family":cvar("--font-m")});vt.textContent=v;svg.appendChild(vt);}});
-  box.innerHTML="";box.appendChild(svg);}
-
-function renderAll(){
-  waterfall("c-waterfall",CFG.wf);
-  barsN("c-rev",CFG.rev,CFG.rev_growth,CFG.rev_unit);
-  donut("c-mix",CFG.mix);
-  hbar("c-ratings",CFG.rating);
-  funnel("c-funnel",CFG.funnel);
-  cohort("c-cohort",CFG.cohort);
-}
-var root=document.documentElement,tglb=document.getElementById("tgl");
-function curDark(){var t=root.getAttribute("data-theme");return t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;}
-function setLabel(){tglb.textContent=curDark()?"Light":"Dark";}
-try{var sv=localStorage.getItem("td_kutumb");if(sv)root.setAttribute("data-theme",sv);}catch(e){}
-tglb.addEventListener("click",function(){var nd=!curDark();root.setAttribute("data-theme",nd?"dark":"light");try{localStorage.setItem("td_kutumb",nd?"dark":"light");}catch(e){}setLabel();renderAll();});
-window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(){if(!root.getAttribute("data-theme")){setLabel();renderAll();}});
-setLabel();renderAll();
-</script>
+<h2>What I'd do</h2>
+<section class="rec"><h3>1. Make the trial-to-autopay step impossible to miss</h3><p>On the trial screen, show &#x27;₹199 a month from [date]&#x27; in large text, plus an in-app reminder a day before the first charge.</p><dl>
+<dt>Why</dt><dd>Autopay complaints are 1.1% of reviews, mostly one-star, and they use words like &#x27;cheater&#x27;.</dd>
+<dt>Who controls it</dt><dd>Kutumb designs the screen; the bank&#x27;s pre-debit notice already exists.</dd>
+<dt>Trade-off</dt><dd>Fewer trials convert. The fair comparison is revenue after refunds and disputes.</dd>
+<dt>How I'd measure it</dt><dd>Net revenue per trial after refunds; autopay complaints.</dd>
+</dl></section>
+<section class="rec"><h3>2. One-tap cancel inside the app</h3><p>Let users cancel the mandate from inside Crafto instead of their UPI app.</p><dl>
+<dt>Why</dt><dd>Many autopay complaints say they couldn&#x27;t stop it.</dd>
+<dt>Who controls it</dt><dd>Kutumb and the payment provider.</dd>
+<dt>Trade-off</dt><dd>Some extra cancellations.</dd>
+<dt>How I'd measure it</dt><dd>Refund requests; month-2 renewal rate.</dd>
+</dl></section>
+<h2>What I wouldn't do</h2><dl class="how">
+<dt>Remove the paywall</dt><dd>Subscriptions are the business, and most users are happy with the product.</dd>
+</dl><h2>What I don't know</h2><ul>
+<li>I don&#x27;t know the trial-to-paid rate or month-2 renewal.</li>
+<li>The reviews cover 17 Oct – 10 Dec 2026.</li>
+</ul>
+<h2>Sources</h2><ol class="src">
+<li id="src1"><a href="https://entrackr.com/fintrackr/peak-xv-funded-kutumb-turns-profitable-enters-indicorn-club-11112881" rel="noopener" target="_blank">Entrackr — Kutumb turns profitable</a></li>
+<li id="src2"><a href="https://yourstory.com/2021/06/funding-alert-kutumb-26m-series-a-tiger-global" rel="noopener" target="_blank">YourStory — Kutumb Series A</a></li>
+<li>Google Play reviews and ratings for Kutumb and the apps compared above, pulled December 2026.</li></ol>
+<p class="pdf"><a href="case-study.pdf">Download as PDF</a></p></main>
+<footer class="ft">Diya Mittal · independent analysis, not affiliated with Kutumb.</footer>
+<script>(function(){var k='td_kutumb',r=document.documentElement;try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(x){}
+document.getElementById('tg').onclick=function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d=='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(x){}}})();</script></body></html>

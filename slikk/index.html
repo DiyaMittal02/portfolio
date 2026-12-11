@@ -1,0 +1,140 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slikk teardown · Diya Mittal</title><meta name="description" content="Slikk: how it makes money, what users, the company and partners each want, peers, and what 1,661 Play Store reviews say.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#fbfaf7;--fg:#1f1d1a;--mut:#6b665e;--line:#e4e0d8;--card:#f3f0ea;--ac:#c41c5a;
+--s1:#c8553d;--s2:#e08e5c;--s3:#d9c27a;--s4:#8fb98b;--s5:#4f8f5f;--hi:#b3402a;--md:#a06d12;--lo:#7a756c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161513;--fg:#ebe7df;--mut:#a39d92;--line:#33302b;--card:#201e1b;--ac:#ff3d7f;
+--s1:#d9684f;--s2:#e39a6c;--s3:#d6c27e;--s4:#93c08f;--s5:#5fa570;--hi:#ec7a62;--md:#d9a441;--lo:#9a958b}}
+:root[data-theme="dark"]{--bg:#161513;--fg:#ebe7df;--mut:#a39d92;--line:#33302b;--card:#201e1b;--ac:#ff3d7f;
+--s1:#d9684f;--s2:#e39a6c;--s3:#d6c27e;--s4:#93c08f;--s5:#5fa570;--hi:#ec7a62;--md:#d9a441;--lo:#9a958b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Inter,system-ui,sans-serif}
+header{max-width:760px;margin:0 auto;padding:18px 16px 0;display:flex;justify-content:space-between;align-items:center}
+.back{color:var(--mut);text-decoration:none;font-size:14px}
+#tg{background:none;border:1px solid var(--line);color:var(--fg);border-radius:6px;padding:2px 9px;cursor:pointer;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+.kick{color:var(--mut);font-size:14px;margin:28px 0 0}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:44px;line-height:1.1;margin:4px 0 18px;color:var(--ac)}
+h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:26px;margin:44px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:26px 0 6px}
+p{margin:0 0 14px}
+a{color:var(--ac)}
+.note{color:var(--mut);font-size:14px}
+dl.how dt{font-weight:600;margin-top:12px}dl.how dd{margin:2px 0 0}
+.tw{overflow-x:auto;margin:10px 0 14px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{color:var(--mut);font-weight:500;font-size:13px}
+.val{font-weight:600}
+.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table.sides{min-width:620px}table.sides tbody th{font-weight:600;width:20%}
+table.themes{min-width:600px}
+tr.me td{font-weight:600}
+.ref{font-size:12px;text-decoration:none}
+.f{font-size:12px;font-weight:600;white-space:nowrap}.f.hi{color:var(--hi)}.f.md{color:var(--md)}.f.lo{color:var(--lo)}
+.g{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:4px;padding:0 4px;font-weight:400}
+figure{margin:16px 0 18px}figure svg{width:100%;height:auto;display:block}
+figcaption{color:var(--mut);font-size:13px;margin-top:6px}
+svg .lab{fill:var(--fg);font:16px Inter,sans-serif}svg .lab.sm{font-size:14px;fill:var(--mut)}
+svg .in{fill:#fff;font:600 15px Inter,sans-serif}
+svg .grid{stroke:var(--line)}svg .bar{fill:var(--ac)}svg .bar.imp{fill:var(--ac);opacity:.45}
+.quotes{display:grid;gap:12px}
+blockquote{margin:0;padding:12px 14px;background:var(--card);border-radius:8px;font-size:15px}
+blockquote p{margin:0 0 6px}blockquote footer{font-size:12px;color:var(--mut)}blockquote .dim{opacity:.3}
+.rec{margin:18px 0 6px}.rec h3{margin-bottom:4px}
+.rec dl{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;font-size:15px;margin:6px 0}
+.rec dt{color:var(--mut)}.rec dd{margin:0}
+@media (max-width:560px){h1{font-size:36px}table.sides{min-width:0}table.sides thead{display:none}table.sides,table.sides tbody,table.sides tr,table.sides th,table.sides td{display:block;width:auto}table.sides tbody th{width:auto;border:0;padding:14px 0 2px;font-size:16px}table.sides td{border:0;padding:2px 0 6px}table.sides tr{border-bottom:1px solid var(--line);padding-bottom:8px}table.sides td::before{content:attr(data-l);display:block;color:var(--mut);font-size:12px}.rec dl{grid-template-columns:1fr}.rec dd{margin-bottom:6px}}
+ul,ol{padding-left:22px}li{margin:4px 0}
+ol.src{font-size:14px}
+.pdf{margin-top:30px}
+.ft{max-width:760px;margin:0 auto;padding:20px 16px 40px;color:var(--mut);font-size:13px;border-top:1px solid var(--line)}
+</style></head><body>
+<header><a class="back" href="../">← Diya Mittal</a><button id="tg" aria-label="Switch theme">◐</button></header>
+<main><p class="kick">Teardown · 60-minute fashion delivery</p><h1>Slikk</h1>
+<p>Slikk delivers clothes, shoes and accessories within 60 minutes in Bengaluru, from stock kept in local warehouses, and offers Try &amp; Buy: try at the door and hand back what doesn&#x27;t fit. It raised a $3.2M seed round in March 2025 and a $10M Series A led by Nexus in May 2025.</p>
+<p>It is rated 4.56★ across 8,656 ratings. Its 1,661 written reviews (Sep 2024 – Dec 2026) average 3.35★.</p>
+<h2>How the money works</h2><dl class="how">
+<dt>Returns are the cost</dt><dd>Fashion has far more returns than groceries or food. Every return means a second trip, a check of the item and getting it back on sale. In fast fashion delivery, the return rate decides whether the business works.</dd>
+<dt>Local stock</dt><dd>60 minutes means the right size has to be in a warehouse nearby. Slikk has to guess which sizes and styles each area will want.</dd>
+<dt>Brands</dt><dd>Slikk sells other brands&#x27; products. The exact commercial model isn&#x27;t public, but brands will set conditions on what they take back (tags, unworn, undamaged).</dd>
+</dl>
+<h2>Who wants what</h2><p class="note">Three sides have to work for this business: the people using it, the company, and the partners it depends on.</p>
+<div class="tw"><table class="sides"><thead><tr><th></th><th>Wants</th><th>Controls</th><th>Where it gets tense</th></tr></thead><tbody>
+<tr><th>Users</th><td data-l="Wants">The right size, fast, and returns without an argument.</td><td data-l="Controls">Which app they open; Myntra M-Now and KNOT offer similar speed.</td><td data-l="Where it gets tense">A return refused at the door feels like Slikk&#x27;s decision.</td></tr>
+<tr><th>Slikk</th><td data-l="Wants">Low return costs and orders that stick.</td><td data-l="Controls">Stock, delivery, the Try &amp; Buy rules, support.</td><td data-l="Where it gets tense">Generous returns win trust but cost money on every order.</td></tr>
+<tr><th>Brands</th><td data-l="Wants">Sales, and stock that comes back sellable.</td><td data-l="Controls">Which products they give Slikk and the return conditions.</td><td data-l="Where it gets tense">Slikk can&#x27;t accept a return the brand won&#x27;t take back.</td></tr>
+</tbody></table></div>
+<h2>Numbers I could find</h2><div class="tw"><table><thead><tr><th>What</th><th class="val">Figure</th><th>Note</th></tr></thead><tbody>
+<tr><td>Seed, Mar 2025</td><td class="val">$3.2M</td><td>led by Lightspeed <a href="#src1" class="ref">[1]</a></td></tr>
+<tr><td>Series A, May 2025</td><td class="val">$10M</td><td>led by Nexus <a href="#src2" class="ref">[2]</a></td></tr>
+<tr><td>City</td><td class="val">Bengaluru</td><td>plans for more <a href="#src2" class="ref">[2]</a></td></tr>
+</tbody></table></div>
+<h2>Compared with similar apps</h2><p class="note">Google Play, December 2026. "1★ share" is out of all star ratings, not just written reviews.</p>
+<div class="tw"><table><thead><tr><th>App</th><th class="num">Rating</th><th class="num">Ratings</th><th class="num">1★ share</th><th>Installs</th></tr></thead><tbody>
+<tr class=me><td>Slikk (this one)</td><td class="num">4.56</td><td class="num">8.7k</td><td class="num">4.5%</td><td>1,000,000+</td></tr>
+<tr><td>KNOT</td><td class="num">4.62</td><td class="num">2.0k</td><td class="num">7.4%</td><td>500,000+</td></tr>
+<tr><td>ZILO</td><td class="num">4.34</td><td class="num">1.6k</td><td class="num">12.9%</td><td>500,000+</td></tr>
+<tr><td>Myntra</td><td class="num">4.59</td><td class="num">5.95M</td><td class="num">4.9%</td><td>100,000,000+</td></tr>
+</tbody></table></div>
+<h2>What the reviews say</h2>
+<p class="note">1,661 written reviews from Google Play, 4 Sep 2024 to 9 Dec 2026, newest first, all star ratings included. Every share below is out of all 1,661 reviews, not just the bad ones.</p>
+<figure><svg viewBox="0 0 640 130" role="img" aria-label="Star mix"><text x="0" y="22.0" class="lab">All 8.7k ratings</text><rect x="190.0" y="0" width="20.3" height="34" fill="var(--s1)"><title>1★ 4.5%</title></rect><rect x="210.3" y="0" width="5.4" height="34" fill="var(--s2)"><title>2★ 1.2%</title></rect><rect x="215.7" y="0" width="13.4" height="34" fill="var(--s3)"><title>3★ 3.0%</title></rect><rect x="229.1" y="0" width="72.9" height="34" fill="var(--s4)"><title>4★ 16.2%</title></rect><text x="265.6" y="22.0" class="in" text-anchor="middle">16%</text><rect x="302.0" y="0" width="338.0" height="34" fill="var(--s5)"><title>5★ 75.1%</title></rect><text x="471.0" y="22.0" class="in" text-anchor="middle">75%</text><text x="0" y="70.0" class="lab">1,661 written reviews</text><rect x="190.0" y="48" width="166.6" height="34" fill="var(--s1)"><title>1★ 37.0%</title></rect><text x="273.3" y="70.0" class="in" text-anchor="middle">37%</text><rect x="356.6" y="48" width="13.8" height="34" fill="var(--s2)"><title>2★ 3.1%</title></rect><rect x="370.4" y="48" width="10.0" height="34" fill="var(--s3)"><title>3★ 2.2%</title></rect><rect x="380.5" y="48" width="16.3" height="34" fill="var(--s4)"><title>4★ 3.6%</title></rect><rect x="396.7" y="48" width="243.3" height="34" fill="var(--s5)"><title>5★ 54.1%</title></rect><text x="518.4" y="70.0" class="in" text-anchor="middle">54%</text><rect x="190" y="106" width="14" height="14" fill="var(--s1)"/><text x="205" y="118" class="lab sm">1★</text><rect x="270" y="106" width="14" height="14" fill="var(--s2)"/><text x="285" y="118" class="lab sm">2★</text><rect x="350" y="106" width="14" height="14" fill="var(--s3)"/><text x="365" y="118" class="lab sm">3★</text><rect x="430" y="106" width="14" height="14" fill="var(--s4)"/><text x="445" y="118" class="lab sm">4★</text><rect x="510" y="106" width="14" height="14" fill="var(--s5)"/><text x="525" y="118" class="lab sm">5★</text></svg><figcaption>People who write a review are angrier than people who only tap a star, so the written sample always looks worse. I read it for what people complain about, not for how many are unhappy.</figcaption></figure>
+<p>Returns are the clearest problem: 10.7% of all reviews complain about returns or exchanges, mostly items refused for marks or wear, and slow pickups. Support is next (8.7% of reviews). Product quality is split (5.5% complaints vs 4.9% praise). Delivery speed is mostly praised (9.3% vs 3.7%), so the core promise works.</p>
+<p>Slikk replied to only 5% of reviews in this sample. Swish and Snitch reply to almost all of theirs.</p>
+<div class="tw"><table class="themes"><thead><tr><th>Topic</th><th class="num">Mentioned</th><th class="num">Complaints</th><th class="num">Praise</th><th class="num">Avg ★</th><th>My read</th></tr></thead><tbody>
+<tr><td>Returns &amp; try-and-buy</td><td class="num">14.3%</td><td class="num">10.7%</td><td class="num">3.4%</td><td class="num">1.98</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Customer support</td><td class="num">10.0%</td><td class="num">8.7%</td><td class="num">1.1%</td><td class="num">1.49</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Product quality</td><td class="num">10.6%</td><td class="num">5.5%</td><td class="num">4.9%</td><td class="num">2.88</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Price &amp; discounts</td><td class="num">9.4%</td><td class="num">4.6%</td><td class="num">4.5%</td><td class="num">2.98</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>App bugs / crashes / login</td><td class="num">4.8%</td><td class="num">4.1%</td><td class="num">0.6%</td><td class="num">1.58</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Range / brands</td><td class="num">11.6%</td><td class="num">3.7%</td><td class="num">7.6%</td><td class="num">3.65</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Delivery speed</td><td class="num">13.2%</td><td class="num">3.7%</td><td class="num">9.3%</td><td class="num">3.80</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Refunds</td><td class="num">4.5%</td><td class="num">3.5%</td><td class="num">1.0%</td><td class="num">1.88</td><td><span class="f hi">Real issue</span></td></tr>
+<tr><td>Size &amp; fit</td><td class="num">6.1%</td><td class="num">3.0%</td><td class="num">3.0%</td><td class="num">3.03</td><td><span class="f md">Watch</span></td></tr>
+<tr><td>Service area</td><td class="num">1.9%</td><td class="num">1.1%</td><td class="num">0.6%</td><td class="num">2.39</td><td><span class="f md">Watch</span></td></tr>
+</tbody></table></div>
+<p class="note">Complaints = 1–2★ reviews that mention the topic; praise = 4–5★. My cut-offs: complaints in 3% or more of all reviews is a real issue, 1–3% is worth watching, under 1% is too small to call. "Group" rows combine topics and overlap with others. Reviews can mention more than one topic.</p>
+<p class="note">Slikk replied to 5% of these reviews (9% of the 1–2★ ones). 17% of the reviews are three words or fewer.</p>
+<h3>In their words</h3><div class="quotes">
+<blockquote><p>Very unimpressed. I had to make at least 4 calls to get a refund for my returned order and still it&#x27;s not been issued. I Didn&#x27;t receive any email of confirmation or any communication. I had to call multiple times and it doesn&#x27;t even connect. Be wary of them</p><footer>★<span class="dim">★★★★</span> · Jun 2025 · Returns</footer></blockquote>
+<blockquote><p>useless app, they deliver trash product maybe the ones rejected by the factory, if you place a exchange order for the fit or any issue they intentionally cancel the order and don&#x27;t allow you to replace the product so you are trapped with the trash delivered by them</p><footer>★<span class="dim">★★★★</span> · Aug 2025 · Returns</footer></blockquote>
+<blockquote><p>horrible service. they are supposed to deliver in an hour and 6 hours later I still don&#x27;t have my order. their delivery agent or their customer service agents don&#x27;t even answer calls, and if they answer, they keep lying to you! one hour, my foot!</p><footer>★<span class="dim">★★★★</span> · May 2025 · Support</footer></blockquote>
+<blockquote><p>First time I&#x27;ve placed the order 9am and after 11am also I didn&#x27;t received my order customer care also not responding and I&#x27;ve paid for the order worst service ever.</p><footer>★<span class="dim">★★★★</span> · Jun 2025 · Support</footer></blockquote>
+<blockquote><p>Initially the product got rejected but thanks to the Slikk team support on the prompt assistance. This shows that the platform is reliable. Offers good selection with quick delivery. Must Try the Tryout N Buy service from Slikk</p><footer>★★★★★<span class="dim"></span> · Sep 2025 · Praise</footer></blockquote>
+<blockquote><p>It&#x27;s a very great app if you want new clothes very quick. If you want to gift or if you want new clothes at last moment for your trip or for any special occasion. Variety is less but I think it will increase with time. Overall great experience...</p><footer>★★★★★<span class="dim"></span> · Mar 2025 · Praise</footer></blockquote>
+</div>
+<h2>What I'd do</h2>
+<section class="rec"><h3>1. Record the item&#x27;s condition at handover</h3><p>Take a photo of the item when it&#x27;s delivered and again at return pickup, both visible to the customer in the app.</p><dl>
+<dt>Why</dt><dd>Return and exchange complaints are 10.7% of reviews; many are arguments about whether a mark was there on delivery.</dd>
+<dt>Who controls it</dt><dd>Slikk runs it; brands&#x27; return conditions decide what&#x27;s accepted.</dd>
+<dt>Trade-off</dt><dd>About a minute per delivery for the rider.</dd>
+<dt>How I'd measure it</dt><dd>Return disputes per 1,000 orders.</dd>
+</dl></section>
+<section class="rec"><h3>2. Reply to reviews and close the loop</h3><p>Answer every 1–2★ review with a way to get the issue resolved.</p><dl>
+<dt>Why</dt><dd>Slikk replied to 5% of reviews; support complaints are 8.7% of reviews.</dd>
+<dt>Who controls it</dt><dd>Slikk.</dd>
+<dt>Trade-off</dt><dd>Small.</dd>
+<dt>How I'd measure it</dt><dd>Reply rate; share of reviewers who update their rating.</dd>
+</dl></section>
+<section class="rec"><h3>3. Size help per brand</h3><p>Show how each brand&#x27;s sizes run (small, true, large) from past returns.</p><dl>
+<dt>Why</dt><dd>Size and fit is 6.1% of reviews, split evenly between praise and complaints.</dd>
+<dt>Who controls it</dt><dd>Slikk, using its own return data.</dd>
+<dt>Trade-off</dt><dd>Low.</dd>
+<dt>How I'd measure it</dt><dd>Return rate for size reasons.</dd>
+</dl></section>
+<h2>What I wouldn't do</h2><dl class="how">
+<dt>Make returns free and unlimited</dt><dd>Returns are the cost that decides whether 60-minute fashion works, and brands set the conditions.</dd>
+</dl><h2>What I don't know</h2><ul>
+<li>Return rate and cost per return aren&#x27;t public.</li>
+<li>The sample covers two years, so older problems may already be fixed.</li>
+</ul>
+<h2>Sources</h2><ol class="src">
+<li id="src1"><a href="https://yourstory.com/2025/03/slikk-club-secures-32m-seed-funding-to-expand-60-minute-fashion-delivery" rel="noopener" target="_blank">YourStory — Slikk seed</a></li>
+<li id="src2"><a href="https://www.outlookbusiness.com/start-up/investors/slikk-raises-10-mn-to-expand-60-minute-fashion-delivery-in-urban-areas" rel="noopener" target="_blank">Outlook Business — Slikk $10M</a></li>
+<li>Google Play reviews and ratings for Slikk and the apps compared above, pulled December 2026.</li></ol>
+<p class="pdf"><a href="case-study.pdf">Download as PDF</a></p></main>
+<footer class="ft">Diya Mittal · independent analysis, not affiliated with Slikk.</footer>
+<script>(function(){var k='td_slikk',r=document.documentElement;try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s}catch(x){}
+document.getElementById('tg').onclick=function(){var d=r.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.dataset.theme=d=='dark'?'light':'dark';try{localStorage.setItem(k,r.dataset.theme)}catch(x){}}})();</script></body></html>
