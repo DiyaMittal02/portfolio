@@ -107,6 +107,37 @@ ul.clean{margin:.3rem 0 0;padding-left:18px}
 ul.clean li{margin-bottom:5px;color:var(--second)}
 ul.clean li b{color:var(--ink)}
 </style>
+<style id="rv">
+.rv-rows{margin-top:4px}
+.rv-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;align-items:center;gap:12px;padding:7px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.rv-row:last-child{border-bottom:0}
+.rv-track{height:8px;border-radius:4px;background:var(--panel-2,var(--border));overflow:hidden}
+.rv-fill{height:100%;border-radius:4px;background:var(--neg)}
+.rv-fill.ok{background:var(--pos)}
+.rv-fill.mid{background:var(--muted)}
+.rv-tbl tr.rv-me td{background:var(--panel-2,transparent);color:var(--ink)}
+.rv-sides{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px 22px;margin-top:8px}
+.rv-side p{font-size:.88rem;color:var(--second);margin:.15rem 0 0}
+.rv-lab{font-family:var(--font-m);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--brand);font-weight:600}
+.rv-v{font-family:var(--font-m);font-size:.78rem;color:var(--second);white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.rv-q{border-left:3px solid var(--neg);padding:3px 0 3px 12px;margin:0 0 12px;font-size:.88rem}
+.rv-q.pos{border-left-color:var(--pos)}
+.rv-q .src-note{display:block;margin-top:3px}
+.rv-stat{font-family:var(--font-m);font-size:1.5rem;color:var(--brand);line-height:1.1;margin:6px 0 0}
+.rv-stat+.src-note{display:block;margin-bottom:8px}
+.rv-find{display:flex;flex-direction:column}
+.rv-find .rv-q{margin-top:10px;margin-bottom:0}
+.rv-hire .card h3{margin-bottom:4px}
+.rv-contact{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:.92rem}
+.rv-contact a{color:var(--brand);text-decoration:none;font-weight:600}
+.rv-contact a:hover{text-decoration:underline}
+.rv-tw{overflow-x:auto}
+.rv-tbl{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px}
+.rv-tbl th,.rv-tbl td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--border);vertical-align:top}
+.rv-tbl th{font-family:var(--font-m);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.rv-tbl td{color:var(--second)}.rv-tbl td:first-child{color:var(--ink);font-weight:600}
+
+</style>
 <div class="topbar"><div class="wrap">
   <span class="brand"><span class="logo">K</span><span>Kiwi <span class="r">Teardown</span></span></span>
   <nav class="nav"><a href="#product">Product</a><a href="#economics">Economics</a><a href="#growth">Growth</a><a href="#market">Market</a><a href="#voice">Voice</a><a href="#ideas">Ideas</a><a href="#analyst">Analyst lens</a><a href="#experiments">Experiments</a><a href="#moat">Moat &amp; risk</a><a href="#hire">Why me</a></nav>
@@ -203,14 +234,6 @@ ul.clean li b{color:var(--ink)}
       <div class="card"><h3>The risks</h3><ul class="clean"><li><b>Activation funnel</b> — much of the audience the brand reaches cannot be approved yet.</li><li><b>Bank dependence</b> — KYC speed and approval rules sit with partner banks.</li><li><b>Cashback economics</b> — the hook is also the cost.</li><li><b>Crowded race</b> — super.money, slice and others on the same wedge.</li><li><b>Lending risk</b> — the next bet adds credit risk.</li></ul></div></div>
     <p class="src-note" style="margin-top:8px"><b>Note:</b> Funnel, cohort and unit-economics charts are clearly-labelled illustrative frameworks, not reported Kiwi figures. Company facts are real and sourced.</p>
     <details><summary>Sources &amp; method</summary><p class="src-note" style="margin-top:8px">Entrackr / Tracxn — Series B ~$24M (₹208.5 Cr) led by Vertex Ventures with Nexus/Stellaris/Omidyar, est. ~$100M valuation; total ~$43M raised; 200k+ RuPay credit cards issued; ~5.6M+ installs (appgoblin est.); flat 1.5% cashback on UPI spends; credit-lines-on-UPI is the next bet · Google Play and App Store public reviews (10,699 written reviews, 2025-12 to 2026-12, collected 14 Dec 2026). Figures as of 2026.</p></details></section>
-
-  <section id="hire" class="rv-hire">
-    <div class="eyebrow">Why hire me</div>
-    <h2 class="sec-h">Why I&#x27;d be useful at Kiwi</h2>
-    <p class="sec-sub">This teardown started on 600 reviews, read mostly through the one-stars. Re-run on all 10,699 written reviews and read against the bank&#x27;s side, the picture changed: no single complaint is large, and the work is the path from approval to repeat spend.</p>
-    <div class="grid3" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px"><div class="card"><h3>Fintech funnels and unit economics</h3><p>In this teardown I built a north-star tree from installs to eligible share, approval and KYC, and repeat spend, modelled how the ₹2,000 interchange threshold shapes revenue, and wrote a 4-test A/B backlog with guardrails that include the bank&#x27;s view of credit quality.</p></div><div class="card"><h3>Six months as a product analyst at Pocket FM</h3><p>From March to September 2026 I co-built Scout, an analytics platform used by 50+ Product, Growth and Editorial stakeholders across 18,000+ shows, which cut ad-hoc data requests by 30%. I built test dashboards on 17+ metrics, such as daily listeners, unlock cohorts and funnel drop-offs, and added multi-cohort retention overlays by genre, language and paywall tier.</p></div><div class="card"><h3>This page is the work sample</h3><p>I analysed 10,699 written reviews of the app with Python and pandas, tagged them into topics in English, Hinglish and Hindi, and built the charts in the review section above. Every figure on the page traces back to that data. I work in SQL, Python, Power BI and Tableau, finished a B.Tech in Computer Science at VIT in 2026 and can join immediately.</p></div></div>
-    <div class="rv-contact"><a href="mailto:mittaldiya371@gmail.com">mittaldiya371@gmail.com</a><a href="https://linkedin.com/in/diya-mittal-837939251">LinkedIn</a><a href="https://github.com/DiyaMittal02">GitHub</a><a href="https://diyamittal02.github.io/portfolio/">All teardowns</a></div>
-  </section>
 
   <section id="hire" class="rv-hire">
     <div class="eyebrow">Why hire me</div>
