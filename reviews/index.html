@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App review teardowns by Diya Mittal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#52595e,#a9b6bd);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7cb8d6);--panel:light-dark(#e3ecf0,#1a2830);--rule:light-dark(#d4dde2,#2b3b44);--bar:light-dark(#2e6f8e,#6aa9c8);--barbg:light-dark(#eef3f5,#16232a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px)}h2{font-size:clamp(26px,3vw,34px);margin-bottom:14px}h3{font-size:21px;line-height:1.2;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}a{color:var(--slate)}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:12px;border-bottom:1px solid var(--rule)}
+.tab{background:var(--red);color:#fff;padding:6px 12px;font-weight:600;font-size:14px}
+.top a{font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.dek{font-size:18px;color:var(--mute);margin-top:14px}
+.by{font-size:14px;color:var(--mute);margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;margin-top:26px;border-top:2px solid var(--ink);padding-top:16px}
+.fig b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:clamp(30px,3.4vw,40px);line-height:1;font-weight:600}
+.fig span{font-size:14px;color:var(--mute)}
+.fig.hot b{color:var(--red)}
+.chart{background:var(--panel);padding:20px}
+.chart h3{font-size:19px}.chart .note{font-size:13px;color:var(--mute);margin:4px 0 14px}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.6em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.row .t{line-height:1.25}
+.row .track{background:var(--barbg);height:14px}
+.row .fill{background:var(--bar);height:100%}
+.row .fill.hot{background:var(--red)}
+.row .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--rule)}
+.scroll{overflow-x:auto;display:flex;gap:22px;padding-block:12px;white-space:nowrap}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:15px;font-weight:500}
+.scroll a:hover{color:var(--red)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px}
+.find{border-top:2px solid var(--ink);padding-top:14px}
+.find .stat{font-family:"Source Serif 4",Georgia,serif;font-size:34px;color:var(--red);line-height:1;margin:6px 0 10px}
+.find .stat small{font-family:Inter,sans-serif;font-size:14px;color:var(--mute);display:block;margin-top:4px}
+blockquote{margin:12px 0 0;padding:10px 14px;border-left:3px solid var(--rule);font-size:15px;color:var(--ink)}
+blockquote cite{display:block;font-style:normal;font-size:13px;color:var(--mute);margin-top:6px}
+.panel{background:var(--panel)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.ctrl span{font-size:14px;color:var(--mute);margin-right:4px}
+.seg{display:inline-flex;border:1px solid var(--ink)}
+.seg button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;background:transparent;color:var(--ink);border:0;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.dash{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:20px}
+.card{background:var(--bg);padding:18px;grid-column:span 6}
+.card.w{grid-column:span 12}.card.n{grid-column:span 4}
+@media(max-width:900px){.card,.card.n{grid-column:span 12}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:16px}
+.kpi b{display:block;font-family:"Source Serif 4",Georgia,serif;font-size:32px;line-height:1.05}
+.kpi span{font-size:13px;color:var(--mute)}
+.trow{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.2em 3.6em;gap:10px;align-items:center;padding:7px 4px;font-size:14px;border:0;background:none;color:inherit;text-align:left;width:100%;cursor:pointer;border-bottom:1px solid var(--rule);font-family:inherit;min-height:44px}
+.trow[aria-pressed=true]{background:var(--panel)}
+.trow .track{background:var(--barbg);height:12px}.trow .fill{background:var(--bar);height:100%}
+.thead{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr) 4.2em 3.6em;gap:10px;font-size:13px;color:var(--mute);padding:0 4px 6px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+svg text{font:12px Inter,sans-serif;fill:var(--mute)}
+.idea{border-top:2px solid var(--ink);padding-top:14px}
+.idea dl{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:6px 12px;margin:10px 0 0;font-size:15px}
+.idea dt{color:var(--mute)}.idea dd{margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 22px}
+.steps div{background:var(--panel);padding:10px 14px;font-size:15px}
+.steps i{font-style:normal;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+.hire{background:var(--ink);color:var(--bg)}
+.hire h2,.hire h3{color:var(--bg)}
+.hire p{color:light-dark(#d9dfe2,#33444d)}
+:root[data-theme=dark] .hire p{color:#33444d}:root[data-theme=light] .hire p{color:#d9dfe2}
+.hire a{color:var(--bg);font-weight:600}
+.hire .cols>div{border-top:2px solid var(--red);padding-top:14px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.cta a{border:1px solid currentColor;padding:12px 16px;text-decoration:none;min-height:44px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.small{font-size:14px;color:var(--mute)}
+.defs{font-size:13px;color:var(--mute);columns:2 320px}
+.defs p{break-inside:avoid;max-width:none}
+footer{font-size:14px;color:var(--mute);border-top:1px solid var(--rule)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.4em}.trow,.thead{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.8em 3.2em}}
+
+.hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px 32px}
+.hc{border-top:2px solid var(--ink);padding-top:14px;display:flex;flex-direction:column}
+.hc h3{font-size:24px}.hh{font-family:"Source Serif 4",Georgia,serif;font-size:18px;line-height:1.35;margin:4px 0 12px}
+.hc dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}.hc dt{font-size:12px;color:var(--mute)}.hc dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
+.hc .go{margin-top:auto;font-weight:600;padding-top:6px}
+.lead{font-size:19px;max-width:62ch}
+</style>
+</head>
+<body>
+<div class="band" style="padding-block:0"><div class="wrap top"><span class="tab">Diya Mittal · Product teardowns</span><span><a href="https://diyamittal02.github.io/portfolio/">Portfolio</a></span></div></div>
+<header class="band"><div class="wrap">
+  <h1>What 148,217 app reviews say about 17 Indian consumer apps</h1>
+  <p class="dek lead">I collected the latest Play Store and App Store reviews for each app, tagged every written review by topic in English, Hinglish and Hindi, and wrote up what the complaints point to, what I would build, and how I would measure it. Each teardown has its own review dashboard you can filter by store and period.</p>
+  <p class="by">By Diya Mittal, product and data analyst · December 2026</p>
+</div></header>
+<section class="band"><div class="wrap"><h2>Stories, audio, video and social</h2><div class="hgrid"><article class="hc"><h3>Kuku FM</h3><p class="hh">Kuku FM&#x27;s reviews keep coming back to one moment: the ₹1 trial that turns into an auto-debit</p><dl><div><dt>Written reviews</dt><dd>5,462</dd></div><div><dt>Average</dt><dd>2.73 ★</dd></div><div><dt>One-star</dt><dd>52.6%</dd></div></dl><p class="small">Biggest complaint: paywall, subscription and auto-debit, 42% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="kuku-fm/">Read the Kuku FM teardown</a></article><article class="hc"><h3>Pratilipi</h3><p class="hh">Pratilipi&#x27;s readers love the stories and push back on the limits around them</p><dl><div><dt>Written reviews</dt><dd>9,862</dd></div><div><dt>Average</dt><dd>4.62 ★</dd></div><div><dt>One-star</dt><dd>5.7%</dd></div></dl><p class="small">Biggest complaint: story and content quality, 34% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="pratilipi/">Read the Pratilipi teardown</a></article><article class="hc"><h3>STAGE</h3><p class="hh">STAGE&#x27;s reviews turned from praise to paywall complaints in 2026</p><dl><div><dt>Written reviews</dt><dd>4,112</dd></div><div><dt>Average</dt><dd>3.83 ★</dd></div><div><dt>One-star</dt><dd>26.4%</dd></div></dl><p class="small">Biggest complaint: paywall, subscription and auto-debit, 39.4% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="stage/">Read the STAGE teardown</a></article><article class="hc"><h3>Seekho</h3><p class="hh">Seekho&#x27;s promise of free learning and its ₹199 auto-debit are pulling its reviews apart</p><dl><div><dt>Written reviews</dt><dd>10,311</dd></div><div><dt>Average</dt><dd>4.02 ★</dd></div><div><dt>One-star</dt><dd>21.7%</dd></div></dl><p class="small">Biggest complaint: paywall, subscription and auto-debit, 39.1% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="seekho/">Read the Seekho teardown</a></article><article class="hc"><h3>Eloelo</h3><p class="hh">Eloelo&#x27;s reviews show a move to short dramas, and a review spike to read with care</p><dl><div><dt>Written reviews</dt><dd>10,580</dd></div><div><dt>Average</dt><dd>4.89 ★</dd></div><div><dt>One-star</dt><dd>1.9%</dd></div></dl><p class="small">Biggest complaint: story and content quality, 21.9% of 1- and 2-star reviews. Reviews from 2025-11 to 2026-11.</p><a class="go" href="eloelo/">Read the Eloelo teardown</a></article><article class="hc"><h3>ShareChat</h3><p class="hh">ShareChat&#x27;s review count jumped in December, and the real complaints sit under the praise</p><dl><div><dt>Written reviews</dt><dd>11,255</dd></div><div><dt>Average</dt><dd>4.87 ★</dd></div><div><dt>One-star</dt><dd>2.3%</dd></div></dl><p class="small">Biggest complaint: uploads, posting and audio, 8.5% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="sharechat/">Read the ShareChat teardown</a></article></div></div></section><section class="band"><div class="wrap"><h2>Credit, payments and savings</h2><div class="hgrid"><article class="hc"><h3>Kiwi</h3><p class="hh">Kiwi&#x27;s reviews swung positive in late 2026; rewards rules and KYC still drive the one-stars</p><dl><div><dt>Written reviews</dt><dd>10,699</dd></div><div><dt>Average</dt><dd>4.53 ★</dd></div><div><dt>One-star</dt><dd>9.9%</dd></div></dl><p class="small">Biggest complaint: bugs, crashes and slowness, 16.4% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="kiwi/">Read the Kiwi teardown</a></article><article class="hc"><h3>slice</h3><p class="hh">slice reviewers like the UPI app; the one-stars come from frozen accounts, EMIs and support</p><dl><div><dt>Written reviews</dt><dd>10,306</dd></div><div><dt>Average</dt><dd>4.17 ★</dd></div><div><dt>One-star</dt><dd>15.5%</dd></div></dl><p class="small">Biggest complaint: customer support, 11.9% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="slice/">Read the slice teardown</a></article><article class="hc"><h3>Snapmint</h3><p class="hh">Snapmint&#x27;s one-stars come from credit limits and orders, not from the EMI idea</p><dl><div><dt>Written reviews</dt><dd>10,544</dd></div><div><dt>Average</dt><dd>3.84 ★</dd></div><div><dt>One-star</dt><dd>25.4%</dd></div></dl><p class="small">Biggest complaint: orders, delivery and products, 25.9% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="snapmint/">Read the Snapmint teardown</a></article><article class="hc"><h3>Jar</h3><p class="hh">Jar&#x27;s savers are happy until they try to withdraw</p><dl><div><dt>Written reviews</dt><dd>11,428</dd></div><div><dt>Average</dt><dd>4.22 ★</dd></div><div><dt>One-star</dt><dd>16.5%</dd></div></dl><p class="small">Biggest complaint: gold withdrawals and selling, 26.4% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="jar/">Read the Jar teardown</a></article><article class="hc"><h3>Scapia</h3><p class="hh">Scapia&#x27;s reviews are mostly praise; KYC, support and app access cost it the one-stars</p><dl><div><dt>Written reviews</dt><dd>6,450</dd></div><div><dt>Average</dt><dd>4.06 ★</dd></div><div><dt>One-star</dt><dd>18.3%</dd></div></dl><p class="small">Biggest complaint: customer support, 17.1% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="scapia/">Read the Scapia teardown</a></article><article class="hc"><h3>Navi</h3><p class="hh">Navi&#x27;s UPI users are mostly happy, and the top request is dark mode</p><dl><div><dt>Written reviews</dt><dd>12,733</dd></div><div><dt>Average</dt><dd>4.55 ★</dd></div><div><dt>One-star</dt><dd>6.2%</dd></div></dl><p class="small">Biggest complaint: rewards and cashback, 13.3% of 1- and 2-star reviews. Reviews from 2026-08 to 2026-12.</p><a class="go" href="navi/">Read the Navi teardown</a></article><article class="hc"><h3>Oolka</h3><p class="hh">Oolka&#x27;s fans are many; its critics paid for a plan and saw nothing change</p><dl><div><dt>Written reviews</dt><dd>9,919</dd></div><div><dt>Average</dt><dd>4.74 ★</dd></div><div><dt>One-star</dt><dd>4.8%</dd></div></dl><p class="small">Biggest complaint: scam, fraud and trust, 19.4% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="oolka/">Read the Oolka teardown</a></article><article class="hc"><h3>Trackk</h3><p class="hh">Trackk&#x27;s small review base is warm; the risks are data trust and slow support</p><dl><div><dt>Written reviews</dt><dd>1,146</dd></div><div><dt>Average</dt><dd>4.65 ★</dd></div><div><dt>One-star</dt><dd>6.4%</dd></div></dl><p class="small">Biggest complaint: scam, fraud and trust, 16.2% of 1- and 2-star reviews. Reviews from 2022-08 to 2026-12.</p><a class="go" href="trackk/">Read the Trackk teardown</a></article></div></div></section><section class="band"><div class="wrap"><h2>Food, groceries and going out</h2><div class="hgrid"><article class="hc"><h3>Swish</h3><p class="hh">Swish&#x27;s 10-minute food promise is being judged on quality, not just speed</p><dl><div><dt>Written reviews</dt><dd>2,624</dd></div><div><dt>Average</dt><dd>3.08 ★</dd></div><div><dt>One-star</dt><dd>43.1%</dd></div></dl><p class="small">Biggest complaint: food and product quality, 21.5% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="swish/">Read the Swish teardown</a></article><article class="hc"><h3>Zepto</h3><p class="hh">Zepto&#x27;s reviews point at support after a bad order more than at the order itself</p><dl><div><dt>Written reviews</dt><dd>10,490</dd></div><div><dt>Average</dt><dd>3.33 ★</dd></div><div><dt>One-star</dt><dd>38.1%</dd></div></dl><p class="small">Biggest complaint: customer support, 26.8% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="zepto/">Read the Zepto teardown</a></article><article class="hc"><h3>District</h3><p class="hh">District&#x27;s booking complaints now outweigh its dining ones</p><dl><div><dt>Written reviews</dt><dd>10,296</dd></div><div><dt>Average</dt><dd>4.30 ★</dd></div><div><dt>One-star</dt><dd>13.4%</dd></div></dl><p class="small">Biggest complaint: tickets and booking, 51.4% of 1- and 2-star reviews. Reviews from 2025-12 to 2026-12.</p><a class="go" href="district/">Read the District teardown</a></article></div></div></section>
+<section class="band hire" id="hire"><div class="wrap">
+  <h2>About me</h2>
+  <p>I was a product analyst intern at Pocket FM from March to September 2026, where I co-built Scout, an analytics platform used by 50+ Product, Growth and Editorial stakeholders across 18,000+ shows, which cut ad-hoc data requests by 30%. I work in SQL, Python, Power BI and Tableau, finished a B.Tech in Computer Science at VIT in 2026, and can join immediately.</p>
+  <div class="cta">
+    <a href="mailto:mittaldiya371@gmail.com">mittaldiya371@gmail.com</a>
+    <a href="https://linkedin.com/in/diya-mittal-837939251">LinkedIn</a>
+    <a href="https://github.com/DiyaMittal02">GitHub</a>
+    <a href="https://diyamittal02.github.io/portfolio/">Portfolio</a>
+  </div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Method</h2>
+  <p>Reviews were collected on 14 December 2026: Google Play (India, newest first, English and Hindi) and Apple's public App Store feed for India, which returns up to 500 recent reviews. Each teardown uses its latest 12 months, or a shorter span where an app has so many reviews that the collection cap was reached sooner. Reviewer names, phone numbers and emails are left out. Each page's method section gives its exact dates and data-quality notes.</p>
+</div></section>
+<footer class="band"><div class="wrap">Independent analysis of public app store reviews by Diya Mittal. Not affiliated with or endorsed by any of the companies named.</div></footer>
+</body>
+</html>
